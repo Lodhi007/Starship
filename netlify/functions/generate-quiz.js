@@ -17,7 +17,7 @@ exports.handler = async function (event) {
     return { statusCode: 405, headers, body: JSON.stringify({ error: "Method Not Allowed" }) };
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) {
     return {
       statusCode: 500,
@@ -38,7 +38,11 @@ Every question MUST have both English ("en") and natural, child-friendly Hindi (
 Return ONLY a valid JSON array of 10 objects with this exact structure:
 [{"en":["Question in English",["Option A","Option B","Option C"]],"hi":["हिंदी में प्रश्न",["विकल्प क","विकल्प ख","विकल्प ग"]],"ans":0}]`;
 
-    const modelsToTry = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+    // Valid, active Gemini API model IDs on Google AI Studio Free Tier
+    const modelsToTry = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
+    let lastStatus = 502;
+    let lastDetail = "Upstream AI model unavailable";
+
     for (const modelName of modelsToTry) {
       const response = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`,
@@ -55,7 +59,12 @@ Return ONLY a valid JSON array of 10 objects with this exact structure:
         }
       );
 
-      if (!response.ok) continue;
+      if (!response.ok) {
+        lastStatus = response.status;
+        lastDetail = await response.text().catch(() => `HTTP ${response.status}`);
+        continue;
+      }
+
       const data = await response.json();
       const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
       const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
@@ -65,7 +74,7 @@ Return ONLY a valid JSON array of 10 objects with this exact structure:
         return {
           statusCode: 200,
           headers,
-          body: JSON.stringify({ questions: parsed.slice(0, 10) })
+          body: JSON.stringify({ questions: parsed.slice(0, 10), model: modelName })
         };
       }
     }
@@ -73,7 +82,11 @@ Return ONLY a valid JSON array of 10 objects with this exact structure:
     return {
       statusCode: 502,
       headers,
-      body: JSON.stringify({ error: "Upstream AI model unavailable" })
+      body: JSON.stringify({
+        error: "Upstream AI model unavailable",
+        upstreamStatus: lastStatus,
+        detail: lastDetail.slice(0, 300)
+      })
     };
   } catch (err) {
     return {
