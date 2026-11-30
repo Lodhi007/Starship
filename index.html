@@ -478,6 +478,36 @@ main{
   <div class="foot" id="foot">Made for curious little minds • Learn by playing!</div>
 </div>
 
+<!-- Teacher AI Settings Modal -->
+<div class="modal-backdrop" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+  <div class="modal-card">
+    <h2 id="aiModalTitle">🤖 Dynamic Question Settings</h2>
+    <p id="aiModalDesc">Turn on live AI questions using a free Google AI Studio key, or use built-in Smart Dynamic &amp; Offline modes.</p>
+    <div class="field">
+      <label id="aiModeLabel" for="aiModeSelect">QUESTION SOURCE MODE</label>
+      <select id="aiModeSelect">
+        <option value="hybrid">Auto: Live Gemini AI + Smart Offline Fallback</option>
+        <option value="dynamic">Offline Smart Dynamic (Infinite Maths/Logic + Bank)</option>
+        <option value="offline">100% Offline Fixed Bank (450 Questions)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label id="proxyUrlLabel" for="proxyUrlInput">PUBLIC SERVER PROXY URL (SAFE FOR SHARING)</label>
+      <input type="text" id="proxyUrlInput" placeholder="/.netlify/functions/generate-quiz" autocomplete="off">
+      <small id="proxyUrlHint">Keeps your API key hidden on the server so you can safely share this link.</small>
+    </div>
+    <div class="field">
+      <label id="apiKeyLabel" for="apiKeyInput">OR PERSONAL GEMINI API KEY (OPTIONAL)</label>
+      <input type="password" id="apiKeyInput" placeholder="Paste AIza... key here" autocomplete="off">
+      <small id="apiKeyHint">Only needed if running locally without a server proxy.</small>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="closeModalBtn">Close</button>
+      <button type="button" class="btn-primary" id="saveModalBtn">Save &amp; Generate ✨</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const TOTAL_QUESTIONS = 10;
 
@@ -1711,35 +1741,6 @@ setupDropdowns();
 startNewRound();
 </script>
 
-<!-- Teacher AI Settings Modal -->
-<div class="modal-backdrop" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
-  <div class="modal-card">
-    <h2 id="aiModalTitle">🤖 Dynamic Question Settings</h2>
-    <p id="aiModalDesc">Turn on live AI questions using a free Google AI Studio key, or use built-in Smart Dynamic &amp; Offline modes.</p>
-    <div class="field">
-      <label id="aiModeLabel" for="aiModeSelect">QUESTION SOURCE MODE</label>
-      <select id="aiModeSelect">
-        <option value="hybrid">Auto: Live Gemini AI + Smart Offline Fallback</option>
-        <option value="dynamic">Offline Smart Dynamic (Infinite Maths/Logic + Bank)</option>
-        <option value="offline">100% Offline Fixed Bank (450 Questions)</option>
-      </select>
-    </div>
-    <div class="field">
-      <label id="proxyUrlLabel" for="proxyUrlInput">PUBLIC SERVER PROXY URL (SAFE FOR SHARING)</label>
-      <input type="text" id="proxyUrlInput" placeholder="/.netlify/functions/generate-quiz" autocomplete="off">
-      <small id="proxyUrlHint">Keeps your API key hidden on the server so you can safely share this link.</small>
-    </div>
-    <div class="field">
-      <label id="apiKeyLabel" for="apiKeyInput">OR PERSONAL GEMINI API KEY (OPTIONAL)</label>
-      <input type="password" id="apiKeyInput" placeholder="Paste AIza... key here" autocomplete="off">
-      <small id="apiKeyHint">Only needed if running locally without a server proxy.</small>
-    </div>
-    <div class="modal-actions">
-      <button type="button" class="btn-secondary" id="closeModalBtn">Close</button>
-      <button type="button" class="btn-primary" id="saveModalBtn">Save &amp; Generate ✨</button>
-    </div>
-  </div>
-</div>
 
 </body>
 </html>
