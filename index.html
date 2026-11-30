@@ -1447,7 +1447,7 @@ Every question MUST have both English ("en") and natural, child-friendly Hindi (
 Return ONLY a valid JSON array of 10 objects with this exact structure:
 [{"en":["Question in English",["Option A","Option B","Option C"]],"hi":["हिंदी में प्रश्न",["विकल्प क","विकल्प ख","विकल्प ग"]],"ans":0}]`;
 
-  const modelsToTry = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+  const modelsToTry = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
   let lastError = null;
 
   for (const modelName of modelsToTry) {
