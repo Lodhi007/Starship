@@ -1,0 +1,1745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chhotu's Star Trip</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:#fff8e9;
+  color:#26334a;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  display:grid;
+  place-items:center;
+  padding:16px;
+}
+.app{
+  width:min(100%,600px);
+  background:#fff;
+  border:3px solid #26334a;
+  border-radius:28px;
+  overflow:visible;
+  box-shadow:7px 7px 0 #26334a;
+  position:relative;
+  z-index:10;
+  margin-top:16px;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 18px;
+  background:#ffdc70;
+  border-bottom:3px solid #26334a;
+  border-radius:24px 24px 0 0;
+  gap:10px;
+}
+.logo{
+  font-weight:1000;
+  font-size:19px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.tools{
+  display:flex;
+  gap:7px;
+  align-items:center;
+}
+select,button{
+  font:inherit;
+}
+select{
+  border:2px solid #26334a;
+  border-radius:10px;
+  background:#fff;
+  padding:7px 10px;
+  font-weight:750;
+  cursor:pointer;
+  color:#26334a;
+}
+select:focus,button:focus{
+  outline:3px solid #5c7cfa;
+  outline-offset:2px;
+}
+.scene{
+  padding:24px 20px 18px;
+  text-align:center;
+  background:linear-gradient(#b9edff 0 68%,#9ee7a6 68%);
+  min-height:220px;
+  position:relative;
+  border-bottom:3px solid #26334a;
+}
+.sun{
+  position:absolute;
+  right:22px;
+  top:16px;
+  font-size:34px;
+  user-select:none;
+}
+.planet-stage{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:84px;
+}
+.planet{
+  font-size:70px;
+  line-height:1.15;
+  filter:drop-shadow(3px 4px 0 #26334a22);
+  transition:transform .25s ease;
+  user-select:none;
+}
+h1{
+  font-size:25px;
+  margin:6px 0 4px;
+  line-height:1.2;
+}
+.scene p{
+  margin:0;
+  font-weight:650;
+  font-size:15px;
+}
+.stats{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+.stat{
+  background:#fff;
+  border:2px solid #26334a;
+  border-radius:99px;
+  padding:6px 14px;
+  font-size:13px;
+  font-weight:850;
+  box-shadow:2px 2px 0 #26334a;
+}
+main{
+  padding:20px;
+}
+.controls-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:14px;
+}
+.row{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.row label{
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.5px;
+  color:#435068;
+}
+.row select{
+  width:100%;
+}
+.bubble{
+  background:#f3f0ff;
+  border:2px solid #26334a;
+  border-radius:20px;
+  padding:18px 16px;
+  text-align:center;
+  box-shadow:3px 3px 0 #26334a;
+  margin:8px 0 16px;
+}
+.small{
+  font-size:12px;
+  color:#58657a;
+  font-weight:850;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.question{
+  font-size:22px;
+  line-height:1.35;
+  font-weight:950;
+  margin-top:8px;
+}
+.answers{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.answer{
+  border:2px solid #26334a;
+  background:#fff;
+  border-radius:16px;
+  padding:14px 8px;
+  font-size:17px;
+  line-height:1.25;
+  font-weight:900;
+  box-shadow:3px 3px 0 #26334a;
+  min-height:64px;
+  cursor:pointer;
+  color:#26334a;
+  transition:transform .1s ease, background .15s ease;
+  word-break:break-word;
+}
+.answer:hover:not(:disabled){
+  background:#fff9db;
+}
+.answer:active:not(:disabled){
+  transform:translate(2px,2px);
+  box-shadow:1px 1px 0 #26334a;
+}
+.answer:disabled{
+  cursor:default;
+}
+.answer.good{
+  background:#a8f0c7;
+}
+.answer.bad{
+  background:#ffc4bd;
+}
+.message{
+  min-height:48px;
+  margin:14px 0 10px;
+  text-align:center;
+  font-weight:850;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px 10px;
+  border-radius:12px;
+}
+.message.celebrate-msg{
+  background:#fff3bf;
+  border:2px dashed #26334a;
+  font-size:16px;
+}
+.next{
+  width:100%;
+  border:2px solid #26334a;
+  background:#ffca52;
+  border-radius:15px;
+  padding:14px;
+  font-size:16px;
+  font-weight:950;
+  box-shadow:3px 3px 0 #26334a;
+  cursor:pointer;
+  color:#26334a;
+}
+.next:hover:not(:disabled){
+  background:#ffd46b;
+}
+.next:active:not(:disabled){
+  transform:translate(2px,2px);
+  box-shadow:1px 1px 0 #26334a;
+}
+.next:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+.foot{
+  text-align:center;
+  font-size:12px;
+  color:#657187;
+  padding:0 16px 18px;
+  font-weight:650;
+}
+
+/* Perfect Score 3D Orbital Starship Animation */
+.starship-celebration{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  pointer-events:none;
+  overflow:hidden;
+  perspective:900px;
+}
+.starship-celebration.active{
+  display:block;
+}
+.starship-orbiter{
+  position:fixed;
+  top:50%;
+  left:50%;
+  width:150px;
+  height:120px;
+  margin-left:-75px;
+  margin-top:-60px;
+  will-change:transform,z-index;
+  transform-style:preserve-3d;
+}
+.starship-craft{
+  display:inline-block;
+  position:relative;
+  width:100%;
+  text-align:center;
+  animation:starshipHover 1.8s ease-in-out infinite;
+}
+.starship-svg{
+  width:120px;
+  height:78px;
+  filter:drop-shadow(0 10px 14px rgba(38,51,74,0.32));
+}
+.beam{
+  width:92px;
+  height:38px;
+  margin:-8px auto 0;
+  background:linear-gradient(180deg, rgba(255,230,102,0.82) 0%, rgba(255,230,102,0) 100%);
+  clip-path:polygon(25% 0%, 75% 0%, 100% 100%, 0% 100%);
+  animation:beamPulse 1.3s ease-in-out infinite alternate;
+}
+.sparkle{
+  position:absolute;
+  font-size:18px;
+  animation:twinkle 1.1s ease-in-out infinite alternate;
+}
+.sparkle.s1{left:4px;top:8px;animation-delay:0s}
+.sparkle.s2{right:4px;top:4px;animation-delay:.35s}
+.sparkle.s3{left:18px;top:46px;animation-delay:.7s}
+.sparkle.s4{right:16px;top:44px;animation-delay:.2s}
+
+@keyframes starshipHover{
+  0%,100%{transform:translateY(0px) rotate(-4deg);}
+  50%{transform:translateY(-9px) rotate(4deg);}
+}
+@keyframes beamPulse{
+  0%{opacity:.45;transform:scaleX(.92);}
+  100%{opacity:.95;transform:scaleX(1.08);}
+}
+@keyframes twinkle{
+  0%{opacity:.35;transform:scale(.75) rotate(0deg);}
+  100%{opacity:1;transform:scale(1.25) rotate(18deg);}
+}
+
+@media(max-width:520px){
+  .controls-grid{grid-template-columns:1fr}
+  .answers{grid-template-columns:1fr}
+  .answer{min-height:52px;padding:12px 10px;font-size:17px}
+  .question{font-size:19px}
+  h1{font-size:22px}
+  .logo{font-size:17px}
+  .app{margin-top:34px}
+}
+
+.icon-btn{
+  border:2px solid #26334a;
+  border-radius:10px;
+  background:#fff;
+  padding:6px 10px;
+  font-weight:850;
+  font-size:13px;
+  cursor:pointer;
+  color:#26334a;
+  box-shadow:2px 2px 0 #26334a;
+}
+.icon-btn:hover{background:#fff9db}
+.icon-btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #26334a}
+.stat.source-pill{background:#eef2ff;color:#364fc7}
+.modal-backdrop{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(38,51,74,0.55);
+  z-index:100;
+  place-items:center;
+  padding:16px;
+}
+.modal-backdrop.open{display:grid}
+.modal-card{
+  width:min(100%,460px);
+  background:#fff;
+  border:3px solid #26334a;
+  border-radius:24px;
+  padding:20px;
+  box-shadow:7px 7px 0 #26334a;
+}
+.modal-card h2{margin:0 0 8px;font-size:20px}
+.modal-card p{margin:0 0 14px;font-size:13px;line-height:1.45;color:#435068;font-weight:600}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:900;margin-bottom:5px;color:#26334a}
+.field input,.field select{
+  width:100%;
+  border:2px solid #26334a;
+  border-radius:11px;
+  padding:9px 11px;
+  font:inherit;
+  font-size:14px;
+  font-weight:700;
+}
+.field small{display:block;margin-top:4px;font-size:11px;color:#58657a;font-weight:650}
+.modal-actions{display:flex;gap:9px;margin-top:14px}
+.modal-actions button{
+  flex:1;
+  border:2px solid #26334a;
+  border-radius:12px;
+  padding:11px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:3px 3px 0 #26334a;
+}
+.btn-primary{background:#ffca52}
+.btn-secondary{background:#f1f3f5}
+@keyframes pulseLoad{
+  0%,100%{opacity:1}
+  50%{opacity:.45}
+}
+.loading-pulse{animation:pulseLoad 1s ease-in-out infinite}
+
+</style>
+</head>
+<body>
+<!-- Perfect Score 3D Orbital Starship (Only shown on 10/10) -->
+<div class="starship-celebration" id="starshipCelebration" aria-hidden="true">
+  <div class="starship-orbiter" id="starshipOrbiter">
+    <span class="sparkle s1">✨</span>
+    <span class="sparkle s2">⭐</span>
+    <span class="sparkle s3">🌟</span>
+    <span class="sparkle s4">✨</span>
+    <div class="starship-craft">
+      <svg class="starship-svg" viewBox="0 0 140 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Dome -->
+        <path d="M48 40C48 24 92 24 92 40" fill="#A5F3FC" stroke="#26334A" stroke-width="4"/>
+        <!-- Chhotu inside dome -->
+        <circle cx="70" cy="33" r="8" fill="#FDE047" stroke="#26334A" stroke-width="2.5"/>
+        <circle cx="67.5" cy="32" r="1.3" fill="#26334A"/>
+        <circle cx="72.5" cy="32" r="1.3" fill="#26334A"/>
+        <path d="M67 35.5Q70 38 73 35.5" stroke="#26334A" stroke-width="2" stroke-linecap="round"/>
+        <!-- Saucer Body -->
+        <ellipse cx="70" cy="46" rx="54" ry="15" fill="#FF6B6B" stroke="#26334A" stroke-width="4"/>
+        <ellipse cx="70" cy="43" rx="44" ry="8" fill="#FFDC70" stroke="#26334A" stroke-width="3"/>
+        <!-- Lights -->
+        <circle cx="36" cy="47" r="4" fill="#4ADE80" stroke="#26334A" stroke-width="2"/>
+        <circle cx="58" cy="50" r="4" fill="#38BDF8" stroke="#26334A" stroke-width="2"/>
+        <circle cx="82" cy="50" r="4" fill="#38BDF8" stroke="#26334A" stroke-width="2"/>
+        <circle cx="104" cy="47" r="4" fill="#4ADE80" stroke="#26334A" stroke-width="2"/>
+        <!-- Landing Feet -->
+        <path d="M44 59L36 69M96 59L104 69M70 61V71" stroke="#26334A" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div class="beam"></div>
+    </div>
+  </div>
+</div>
+<div class="app">
+
+
+  <header>
+    <div class="logo" id="appTitle">🚀 Chhotu's Star Trip</div>
+    <div class="tools">
+      <button type="button" class="icon-btn" id="newSetBtn" title="Generate new questions">🔄 New Questions</button>
+      <button type="button" class="icon-btn" id="aiSettingsBtn">⚙️ AI Mode</button>
+      <select id="lang" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="hi">हिंदी</option>
+      </select>
+    </div>
+  </header>
+
+  <section class="scene">
+    <div class="sun">☀️</div>
+    <div class="planet-stage">
+      <div class="planet" id="buddy">👽</div>
+    </div>
+    <h1 id="welcome">Help Chhotu find stars!</h1>
+    <p id="tagline">One tiny question. One big adventure.</p>
+    <div class="stats">
+      <span class="stat" id="scorePill">⭐ Stars: 0 / 10</span>
+      <span class="stat" id="stepPill">🪐 Question 1 of 10</span>
+      <span class="stat source-pill" id="sourcePill">🎲 Dynamic Generator</span>
+    </div>
+  </section>
+
+  <main>
+    <div class="controls-grid">
+      <div class="row">
+        <label id="classTxt" for="grade">MY CLASS</label>
+        <select id="grade"></select>
+      </div>
+      <div class="row">
+        <label id="subjectTxt" for="subject">MY MISSION</label>
+        <select id="subject"></select>
+      </div>
+    </div>
+
+    <div class="bubble">
+      <div class="small" id="promptLabel">CHHOTU ASKS</div>
+      <div class="question" id="question"></div>
+    </div>
+
+    <div class="answers" id="answers"></div>
+    <div class="message" id="message">Pick an answer to help Chhotu! ✨</div>
+    <button class="next" id="next" disabled>Next star →</button>
+  </main>
+
+  <div class="foot" id="foot">Made for curious little minds • Learn by playing!</div>
+</div>
+
+<script>
+const TOTAL_QUESTIONS = 10;
+
+const uiText = {
+  en: {
+    pageTitle: "Chhotu's Star Trip",
+    appTitle: "🚀 Chhotu's Star Trip",
+    langLabel: "Language",
+    welcome: "Help Chhotu find stars!",
+    tagline: "One tiny question. One big adventure.",
+    classTxt: "MY CLASS",
+    subjectTxt: "MY MISSION",
+    prompt: "CHHOTU ASKS",
+    hint: "Pick an answer to help Chhotu! ✨",
+    next: "Next star →",
+    finishBtn: "See final score 🏆",
+    finishTitle: "Mission Complete, Star Explorer!",
+    perfectTitle: "10/10! Chhotu's Starship Arrived! 🚀",
+    perfectMsg: "Superstar! You got all 10 out of 10 stars! Chhotu's starship is hovering to celebrate with you!",
+    goodMsg: "Awesome adventure! You collected {score} out of 10 stars! Try again for 10/10 to call Chhotu's starship!",
+    again: "Play again ↻",
+    correct: "Yay! Chhotu found a star! ⭐",
+    wrong: "Good try! The right answer is highlighted in green.",
+    scorePill: "⭐ Stars: {score} / 10",
+    stepPill: "🪐 Question {current} of 10",
+    completedPill: "🪐 All 10 Done!",
+    foot: "Made for curious little minds • Learn by playing!",
+    classes: ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5"],
+    missions: [
+      "Maths",
+      "English",
+      "Hindi",
+      "Science & EVS",
+      "India & GK",
+      "Computer",
+      "Brain Teasers",
+      "Good Habits",
+      "AI & Smart Tech"
+    ],
+    aiBtn: "⚙️ AI Mode",
+    srcLive: "✨ AI Live Questions",
+    srcSmart: "🎲 Dynamic Generator",
+    srcOffline: "📚 Offline Bank",
+    loadingMsg: "🚀 Chhotu is asking AI for 10 fresh questions…",
+    aiModalTitle: "🤖 Dynamic Question Settings",
+    aiModalDesc: "Turn on live AI questions using a free Google AI Studio key, or use built-in Smart Dynamic & Offline modes (works with zero internet!).",
+    aiModeLabel: "QUESTION SOURCE MODE",
+    aiModeHybrid: "Auto: Safe School Server / API Key + Offline Fallback",
+    aiModeDynamic: "Offline Smart Dynamic (Infinite Maths/Logic + Bank)",
+    aiModeOffline: "100% Offline Fixed Bank (450 Questions)",
+    proxyUrlLabel: "PUBLIC SERVER PROXY URL (SAFE FOR SHARING)",
+    proxyUrlPlaceholder: "/.netlify/functions/generate-quiz",
+    proxyUrlHint: "Keeps your API key hidden on the server so you can safely share this link with teachers & students.",
+    apiKeyLabel: "OR PERSONAL GEMINI API KEY (OPTIONAL)",
+    apiKeyPlaceholder: "Paste AIza... key here (saved only on this device)",
+    apiKeyHint: "Only needed if running locally without a server proxy • Get a free key at aistudio.google.com",
+    saveBtn: "Save & Generate Questions ✨",
+    closeBtn: "Close",
+    newSetBtn: "🔄 New Questions" 
+  },
+  hi: {
+    pageTitle: "छोटू की स्टार ट्रिप",
+    appTitle: "🚀 छोटू की स्टार ट्रिप",
+    langLabel: "भाषा",
+    welcome: "छोटू को तारे ढूँढने में मदद करें!",
+    tagline: "एक छोटा सवाल। एक बड़ा रोमांच।",
+    classTxt: "मेरी कक्षा",
+    subjectTxt: "मेरा मिशन",
+    prompt: "छोटू पूछता है",
+    hint: "छोटू की मदद के लिए जवाब चुनें! ✨",
+    next: "अगला तारा →",
+    finishBtn: "अंतिम स्कोर देखें 🏆",
+    finishTitle: "मिशन पूरा हुआ, स्टार एक्सप्लोरर!",
+    perfectTitle: "10/10! छोटू का स्टारशिप आ गया! 🚀",
+    perfectMsg: "सुपरस्टार! आपने 10 में से पूरे 10 तारे जीते! जश्न मनाने के लिए छोटू का स्टारशिप ऊपर उड़ रहा है!",
+    goodMsg: "शानदार यात्रा! आपने 10 में से {score} तारे जीते! छोटू का स्टारशिप बुलाने के लिए 10/10 लाएँ!",
+    again: "फिर खेलें ↻",
+    correct: "शाबाश! छोटू को तारा मिल गया! ⭐",
+    wrong: "अच्छी कोशिश! सही जवाब हरे रंग में दिखाया गया है।",
+    scorePill: "⭐ तारे: {score} / 10",
+    stepPill: "🪐 प्रश्न {current} / 10",
+    completedPill: "🪐 सभी 10 पूरे!",
+    foot: "जिज्ञासु बच्चों के लिए • खेल-खेल में सीखें!",
+    classes: ["कक्षा 1", "कक्षा 2", "कक्षा 3", "कक्षा 4", "कक्षा 5"],
+    missions: [
+      "गणित",
+      "अंग्रेज़ी",
+      "हिंदी",
+      "विज्ञान व पर्यावरण",
+      "भारत व सामान्य ज्ञान",
+      "कंप्यूटर",
+      "दिमागी पहेलियाँ",
+      "अच्छी आदतें",
+      "AI और स्मार्ट तकनीक"
+    ],
+    aiBtn: "⚙️ AI मोड",
+    srcLive: "✨ लाइव AI प्रश्न",
+    srcSmart: "🎲 स्मार्ट डायनामिक",
+    srcOffline: "📚 ऑफ़लाइन बैंक",
+    loadingMsg: "🚀 छोटू AI से 10 नए सवाल ला रहा है…",
+    aiModalTitle: "🤖 डायनामिक प्रश्न सेटिंग्स",
+    aiModalDesc: "मुफ़्त Google AI Studio कुंजी से लाइव AI प्रश्न चालू करें, या बिना इंटरनेट के स्मार्ट डायनामिक व ऑफ़लाइन बैंक का उपयोग करें।",
+    aiModeLabel: "प्रश्न स्रोत मोड",
+    aiModeHybrid: "ऑटो: सुरक्षित स्कूल सर्वर / API कुंजी + ऑफ़लाइन बैकअप",
+    aiModeDynamic: "ऑफ़लाइन स्मार्ट डायनामिक (अनंत गणित/पहेलियाँ + बैंक)",
+    aiModeOffline: "100% ऑफ़लाइन बैंक (450 प्रश्न)",
+    proxyUrlLabel: "पब्लिक सर्वर प्रॉक्सी URL (शेयर करने के लिए सुरक्षित)",
+    proxyUrlPlaceholder: "/.netlify/functions/generate-quiz",
+    proxyUrlHint: "आपकी API कुंजी सर्वर पर सुरक्षित रहती है, जिससे आप लिंक शिक्षकों और छात्रों को बेझिझक भेज सकते हैं।",
+    apiKeyLabel: "या व्यक्तिगत GEMINI API कुंजी (वैकल्पिक)",
+    apiKeyPlaceholder: "यहाँ AIza... कुंजी पेस्ट करें (केवल इसी फ़ोन में सुरक्षित)",
+    apiKeyHint: "बिना सर्वर के सीधे चलाने पर आवश्यक • aistudio.google.com से मुफ़्त कुंजी लें।",
+    saveBtn: "सहेजें और नए प्रश्न बनाएं ✨",
+    closeBtn: "बंद करें",
+    newSetBtn: "🔄 नए प्रश्न" 
+  }
+};
+
+// Format per item:
+// { en: [question, [opt0, opt1, opt2]], hi: [question, [opt0, opt1, opt2]], ans: index }
+const questionBank = {
+  // SUBJECT 0: MATHS
+  0: {
+    1: [
+      { en: ["2 + 3 = ?", ["4", "5", "6"]], hi: ["2 + 3 = ?", ["4", "5", "6"]], ans: 1 },
+      { en: ["Which number is bigger: 7 or 4?", ["4", "7", "Both equal"]], hi: ["7 और 4 में कौन-सी संख्या बड़ी है?", ["4", "7", "दोनों बराबर"]], ans: 1 },
+      { en: ["5 - 2 = ?", ["2", "3", "4"]], hi: ["5 - 2 = ?", ["2", "3", "4"]], ans: 1 },
+      { en: ["How many fingers are on one hand?", ["4", "5", "6"]], hi: ["एक हाथ में कितनी उँगलियाँ होती हैं?", ["4", "5", "6"]], ans: 1 },
+      { en: ["What comes after 9?", ["8", "10", "11"]], hi: ["9 के बाद क्या आता है?", ["8", "10", "11"]], ans: 1 },
+      { en: ["How many sides does a triangle have?", ["3", "4", "5"]], hi: ["त्रिभुज की कितनी भुजाएँ होती हैं?", ["3", "4", "5"]], ans: 0 },
+      { en: ["4 + 4 = ?", ["6", "8", "9"]], hi: ["4 + 4 = ?", ["6", "8", "9"]], ans: 1 },
+      { en: ["Which number is smallest?", ["9", "3", "6"]], hi: ["सबसे छोटी संख्या कौन-सी है?", ["9", "3", "6"]], ans: 1 },
+      { en: ["6 - 1 = ?", ["4", "5", "7"]], hi: ["6 - 1 = ?", ["4", "5", "7"]], ans: 1 },
+      { en: ["How many wheels does a bicycle have?", ["2", "3", "4"]], hi: ["साइकिल में कितने पहिये होते हैं?", ["2", "3", "4"]], ans: 0 }
+    ],
+    2: [
+      { en: ["12 + 7 = ?", ["18", "19", "20"]], hi: ["12 + 7 = ?", ["18", "19", "20"]], ans: 1 },
+      { en: ["15 - 6 = ?", ["8", "9", "10"]], hi: ["15 - 6 = ?", ["8", "9", "10"]], ans: 1 },
+      { en: ["2 × 4 = ?", ["6", "8", "10"]], hi: ["2 × 4 = ?", ["6", "8", "10"]], ans: 1 },
+      { en: ["How many tens are in 40?", ["4", "10", "40"]], hi: ["40 में कितने दहाई (Tens) होते हैं?", ["4", "10", "40"]], ans: 0 },
+      { en: ["Which is an even number?", ["7", "12", "15"]], hi: ["इनमें से सम संख्या (Even) कौन-सी है?", ["7", "12", "15"]], ans: 1 },
+      { en: ["3 × 5 = ?", ["10", "15", "20"]], hi: ["3 × 5 = ?", ["10", "15", "20"]], ans: 1 },
+      { en: ["How many days are in a week?", ["5", "7", "10"]], hi: ["एक सप्ताह में कितने दिन होते हैं?", ["5", "7", "10"]], ans: 1 },
+      { en: ["20 + 30 = ?", ["40", "50", "60"]], hi: ["20 + 30 = ?", ["40", "50", "60"]], ans: 1 },
+      { en: ["A square has how many corners?", ["3", "4", "6"]], hi: ["वर्ग (Square) के कितने कोने होते हैं?", ["3", "4", "6"]], ans: 1 },
+      { en: ["What is half of 10?", ["4", "5", "6"]], hi: ["10 का आधा कितना होता है?", ["4", "5", "6"]], ans: 1 }
+    ],
+    3: [
+      { en: ["45 + 28 = ?", ["63", "73", "83"]], hi: ["45 + 28 = ?", ["63", "73", "83"]], ans: 1 },
+      { en: ["6 × 7 = ?", ["36", "42", "48"]], hi: ["6 × 7 = ?", ["36", "42", "48"]], ans: 1 },
+      { en: ["80 - 35 = ?", ["45", "55", "35"]], hi: ["80 - 35 = ?", ["45", "55", "35"]], ans: 0 },
+      { en: ["24 ÷ 4 = ?", ["5", "6", "8"]], hi: ["24 ÷ 4 = ?", ["5", "6", "8"]], ans: 1 },
+      { en: ["Place value of 5 in 352 is…", ["5", "50", "500"]], hi: ["352 में 5 का स्थानीय मान क्या है?", ["5", "50", "500"]], ans: 1 },
+      { en: ["How many minutes are in 1 hour?", ["30", "60", "100"]], hi: ["1 घंटे में कितने मिनट होते हैं?", ["30", "60", "100"]], ans: 1 },
+      { en: ["Which fraction shows one half?", ["1/2", "1/3", "1/4"]], hi: ["कौन-सा भिन्न (Fraction) आधा दर्शाता है?", ["1/2", "1/3", "1/4"]], ans: 0 },
+      { en: ["9 × 4 = ?", ["32", "36", "40"]], hi: ["9 × 4 = ?", ["32", "36", "40"]], ans: 1 },
+      { en: ["1 metre = ____ centimetres", ["10", "100", "1000"]], hi: ["1 मीटर = ____ सेंटीमीटर", ["10", "100", "1000"]], ans: 1 },
+      { en: ["300 + 40 + 9 = ?", ["349", "394", "439"]], hi: ["300 + 40 + 9 = ?", ["349", "394", "439"]], ans: 0 }
+    ],
+    4: [
+      { en: ["125 × 4 = ?", ["400", "500", "600"]], hi: ["125 × 4 = ?", ["400", "500", "600"]], ans: 1 },
+      { en: ["72 ÷ 8 = ?", ["8", "9", "7"]], hi: ["72 ÷ 8 = ?", ["8", "9", "7"]], ans: 1 },
+      { en: ["Perimeter of a square of side 6 cm?", ["12 cm", "24 cm", "36 cm"]], hi: ["6 सेमी भुजा वाले वर्ग का परिमाप क्या है?", ["12 सेमी", "24 सेमी", "36 सेमी"]], ans: 1 },
+      { en: ["Which is a multiple of 9?", ["24", "27", "32"]], hi: ["इनमें से 9 का गुणज (Multiple) कौन-सा है?", ["24", "27", "32"]], ans: 1 },
+      { en: ["1 kilogram = ____ grams", ["100", "500", "1000"]], hi: ["1 किलोग्राम = ____ ग्राम", ["100", "500", "1000"]], ans: 2 },
+      { en: ["3/4 + 1/4 = ?", ["1", "2/4", "4/8"]], hi: ["3/4 + 1/4 = ?", ["1", "2/4", "4/8"]], ans: 0 },
+      { en: ["1000 - 450 = ?", ["550", "650", "450"]], hi: ["1000 - 450 = ?", ["550", "650", "450"]], ans: 0 },
+      { en: ["How many hours are in 2 days?", ["24", "36", "48"]], hi: ["2 दिनों में कितने घंटे होते हैं?", ["24", "36", "48"]], ans: 2 },
+      { en: ["Which angle is 90 degrees?", ["Acute angle", "Right angle", "Obtuse angle"]], hi: ["90 डिग्री का कोण क्या कहलाता है?", ["न्यून कोण", "समकोण", "अधिक कोण"]], ans: 1 },
+      { en: ["15 × 6 = ?", ["80", "90", "95"]], hi: ["15 × 6 = ?", ["80", "90", "95"]], ans: 1 }
+    ],
+    5: [
+      { en: ["Area of a rectangle 8 cm × 5 cm?", ["13 sq cm", "26 sq cm", "40 sq cm"]], hi: ["8 सेमी × 5 सेमी आयत का क्षेत्रफल क्या है?", ["13 वर्ग सेमी", "26 वर्ग सेमी", "40 वर्ग सेमी"]], ans: 2 },
+      { en: ["What is 25% of 200?", ["25", "50", "100"]], hi: ["200 का 25% कितना होता है?", ["25", "50", "100"]], ans: 1 },
+      { en: ["Which is a prime number?", ["9", "13", "15"]], hi: ["इनमें से अभाज्य संख्या (Prime) कौन-सी है?", ["9", "13", "15"]], ans: 1 },
+      { en: ["0.5 + 0.25 = ?", ["0.75", "0.30", "0.80"]], hi: ["0.5 + 0.25 = ?", ["0.75", "0.30", "0.80"]], ans: 0 },
+      { en: ["HCF of 12 and 18 is…", ["3", "6", "12"]], hi: ["12 और 18 का म.स. (HCF) क्या है?", ["3", "6", "12"]], ans: 1 },
+      { en: ["144 ÷ 12 = ?", ["11", "12", "14"]], hi: ["144 ÷ 12 = ?", ["11", "12", "14"]], ans: 1 },
+      { en: ["Sum of angles in a triangle is…", ["90°", "180°", "360°"]], hi: ["त्रिभुज के तीनों कोणों का योग कितना होता है?", ["90°", "180°", "360°"]], ans: 1 },
+      { en: ["3.6 × 10 = ?", ["0.36", "36", "360"]], hi: ["3.6 × 10 = ?", ["0.36", "36", "360"]], ans: 1 },
+      { en: ["LCM of 4 and 6 is…", ["8", "12", "24"]], hi: ["4 और 6 का ल.स. (LCM) क्या है?", ["8", "12", "24"]], ans: 1 },
+      { en: ["How many zeroes are in 1 lakh?", ["4", "5", "6"]], hi: ["1 लाख में कितने शून्य होते हैं?", ["4", "5", "6"]], ans: 1 }
+    ]
+  },
+
+  // SUBJECT 1: ENGLISH
+  1: {
+    1: [
+      { en: ["Which word is a fruit?", ["Mango", "Chair", "Pencil"]], hi: ["इनमें से कौन-सा शब्द एक फल है?", ["Mango (आम)", "Chair (कुर्सी)", "Pencil (पेंसिल)"]], ans: 0 },
+      { en: ["Opposite of 'Big' is…", ["Tall", "Small", "Fast"]], hi: ["'Big' (बड़ा) का विलोम शब्द क्या है?", ["Tall (लंबा)", "Small (छोटा)", "Fast (तेज़)"]], ans: 1 },
+      { en: ["A, E, I, O, __", ["B", "U", "Z"]], hi: ["स्वर पूरे करें: A, E, I, O, __", ["B", "U", "Z"]], ans: 1 },
+      { en: ["Which animal says 'Meow'?", ["Dog", "Cat", "Cow"]], hi: ["कौन-सा जानवर 'Meow' बोलता है?", ["Dog (कुत्ता)", "Cat (बिल्ली)", "Cow (गाय)"]], ans: 1 },
+      { en: ["Plural of 'Book' is…", ["Books", "Bookes", "Book"]], hi: ["'Book' का बहुवचन (Plural) क्या है?", ["Books", "Bookes", "Book"]], ans: 0 },
+      { en: ["Opposite of 'Hot' is…", ["Warm", "Cold", "Sun"]], hi: ["'Hot' (गर्म) का विलोम क्या है?", ["Warm (गुनगुना)", "Cold (ठंडा)", "Sun (सूरज)"]], ans: 1 },
+      { en: ["Which word rhymes with 'Cat'?", ["Bat", "Dog", "Sun"]], hi: ["'Cat' से तुक (Rhyme) मिलाने वाला शब्द कौन-सा है?", ["Bat", "Dog", "Sun"]], ans: 0 },
+      { en: ["I ____ a happy kid.", ["am", "is", "are"]], hi: ["सही शब्द चुनें: I ____ a happy kid.", ["am", "is", "are"]], ans: 0 },
+      { en: ["Which one is a colour?", ["Blue", "Run", "Table"]], hi: ["इनमें से कौन-सा एक रंग है?", ["Blue (नीला)", "Run (दौड़ना)", "Table (मेज़)"]], ans: 0 },
+      { en: ["First letter of 'Apple' is…", ["A", "B", "E"]], hi: ["'Apple' का पहला अक्षर क्या है?", ["A", "B", "E"]], ans: 0 }
+    ],
+    2: [
+      { en: ["Which word is a noun (naming word)?", ["Riya", "Jump", "Slowly"]], hi: ["इनमें से संज्ञा (Noun) शब्द कौन-सा है?", ["Riya (रिया)", "Jump (कूदना)", "Slowly (धीरे)"]], ans: 0 },
+      { en: ["She ____ playing in the park.", ["am", "is", "are"]], hi: ["सही क्रिया चुनें: She ____ playing in the park.", ["am", "is", "are"]], ans: 1 },
+      { en: ["Plural of 'Child' is…", ["Childs", "Children", "Childes"]], hi: ["'Child' का बहुवचन क्या है?", ["Childs", "Children", "Childes"]], ans: 1 },
+      { en: ["Opposite of 'Heavy' is…", ["Light", "Hard", "Strong"]], hi: ["'Heavy' (भारी) का विलोम क्या है?", ["Light (हल्का)", "Hard (कठोर)", "Strong (मज़बूत)"]], ans: 0 },
+      { en: ["Use 'a' or 'an': ____ elephant", ["a", "an", "two"]], hi: ["सही विकल्प चुनें: ____ elephant", ["a", "an", "two"]], ans: 1 },
+      { en: ["Which word is an action word (verb)?", ["Swim", "Red", "Tree"]], hi: ["इनमें से क्रिया (Verb) कौन-सी है?", ["Swim (तैरना)", "Red (लाल)", "Tree (पेड़)"]], ans: 0 },
+      { en: ["Past tense of 'Go' is…", ["Goes", "Went", "Going"]], hi: ["'Go' का भूतकाल (Past tense) क्या है?", ["Goes", "Went", "Going"]], ans: 1 },
+      { en: ["Which spelling is correct?", ["Frend", "Friend", "Freind"]], hi: ["सही वर्तनी (Spelling) कौन-सी है?", ["Frend", "Friend", "Freind"]], ans: 1 },
+      { en: ["They ____ good friends.", ["is", "am", "are"]], hi: ["सही शब्द चुनें: They ____ good friends.", ["is", "am", "are"]], ans: 2 },
+      { en: ["A baby dog is called a…", ["Kitten", "Puppy", "Calf"]], hi: ["कुत्ते के बच्चे को अंग्रेज़ी में क्या कहते हैं?", ["Kitten", "Puppy", "Calf"]], ans: 1 }
+    ],
+    3: [
+      { en: ["Choose the adjective: 'The clever fox jumped.'", ["clever", "fox", "jumped"]], hi: ["विशेषण (Adjective) चुनें: 'The clever fox jumped.'", ["clever", "fox", "jumped"]], ans: 0 },
+      { en: ["Plural of 'Mouse' is…", ["Mouses", "Mice", "Mouse"]], hi: ["'Mouse' का बहुवचन क्या है?", ["Mouses", "Mice", "Mouse"]], ans: 1 },
+      { en: ["Synonym (same meaning) of 'Happy' is…", ["Sad", "Joyful", "Angry"]], hi: ["'Happy' का समानार्थी शब्द क्या है?", ["Sad (उदास)", "Joyful (प्रसन्न)", "Angry (नाराज़)"]], ans: 1 },
+      { en: ["We ____ our homework yesterday.", ["finish", "finished", "finishing"]], hi: ["सही रूप चुनें: We ____ our homework yesterday.", ["finish", "finished", "finishing"]], ans: 1 },
+      { en: ["Which word is a pronoun?", ["He", "School", "Run"]], hi: ["इनमें से सर्वनाम (Pronoun) कौन-सा है?", ["He (वह)", "School (विद्यालय)", "Run (दौड़ना)"]], ans: 0 },
+      { en: ["Antonym of 'Ancient' is…", ["Old", "Modern", "Early"]], hi: ["'Ancient' (प्राचीन) का विलोम क्या है?", ["Old (पुराना)", "Modern (आधुनिक)", "Early (जल्दी)"]], ans: 1 },
+      { en: ["Choose the correct article: ____ honest man", ["a", "an", "the"]], hi: ["सही आर्टिकल चुनें: ____ honest man", ["a", "an", "the"]], ans: 1 },
+      { en: ["The cat is hiding ____ the bed.", ["under", "sing", "blue"]], hi: ["सही Preposition चुनें: The cat is hiding ____ the bed.", ["under", "sing", "blue"]], ans: 0 },
+      { en: ["Plural of 'Leaf' is…", ["Leafs", "Leaves", "Leafes"]], hi: ["'Leaf' का बहुवचन क्या है?", ["Leafs", "Leaves", "Leafes"]], ans: 1 },
+      { en: ["Which sentence has correct punctuation?", ["where are you.", "Where are you?", "where are you"]], hi: ["सही विराम चिह्न वाला वाक्य चुनें:", ["where are you.", "Where are you?", "where are you"]], ans: 1 }
+    ],
+    4: [
+      { en: ["Identify the adverb: 'The train moved swiftly.'", ["train", "moved", "swiftly"]], hi: ["क्रियाविशेषण (Adverb) चुनें: 'The train moved swiftly.'", ["train", "moved", "swiftly"]], ans: 2 },
+      { en: ["Comparative degree of 'Good' is…", ["Gooder", "Better", "Best"]], hi: ["'Good' की Comparative degree क्या है?", ["Gooder", "Better", "Best"]], ans: 1 },
+      { en: ["Choose the collective noun: A ____ of lions", ["flock", "pride", "bunch"]], hi: ["समूहवाचक संज्ञा चुनें: A ____ of lions", ["flock", "pride", "bunch"]], ans: 1 },
+      { en: ["Neither Aarav nor Kabir ____ present.", ["was", "were", "are"]], hi: ["सही क्रिया चुनें: Neither Aarav nor Kabir ____ present.", ["was", "were", "are"]], ans: 0 },
+      { en: ["Synonym of 'Brave' is…", ["Cowardly", "Courageous", "Timid"]], hi: ["'Brave' (बहादुर) का समानार्थी क्या है?", ["Cowardly", "Courageous", "Timid"]], ans: 1 },
+      { en: ["Past participle of 'Write' is…", ["Wrote", "Written", "Writing"]], hi: ["'Write' का Past participle क्या है?", ["Wrote", "Written", "Writing"]], ans: 1 },
+      { en: ["Which prefix makes 'possible' opposite?", ["un-", "im-", "dis-"]], hi: ["'possible' का विलोम बनाने के लिए कौन-सा उपसर्ग लगेगा?", ["un-", "im-", "dis-"]], ans: 1 },
+      { en: ["One who writes books is an…", ["Actor", "Author", "Artist"]], hi: ["किताबें लिखने वाले को क्या कहते हैं?", ["Actor", "Author", "Artist"]], ans: 1 },
+      { en: ["She has been reading ____ two hours.", ["since", "for", "from"]], hi: ["सही शब्द चुनें: She has been reading ____ two hours.", ["since", "for", "from"]], ans: 1 },
+      { en: ["Which word is spelled correctly?", ["Accomodate", "Accommodate", "Acommodate"]], hi: ["सही वर्तनी वाला शब्द कौन-सा है?", ["Accomodate", "Accommodate", "Acommodate"]], ans: 1 }
+    ],
+    5: [
+      { en: ["Choose the abstract noun:", ["Honesty", "Mountain", "Soldiers"]], hi: ["भाववाचक संज्ञा (Abstract noun) चुनें:", ["Honesty (ईमानदारी)", "Mountain (पर्वत)", "Soldiers (सैनिक)"]], ans: 0 },
+      { en: ["Meaning of the idiom 'Once in a blue moon':", ["Every night", "Very rarely", "In space"]], hi: ["मुहावरे 'Once in a blue moon' का अर्थ क्या है?", ["हर रात", "बहुत कम / दुर्लभ", "अंतरिक्ष में"]], ans: 1 },
+      { en: ["Passive voice: 'Rohan kicked the ball.'", ["The ball was kicked by Rohan.", "The ball is kicked by Rohan.", "Rohan was kicked by the ball."]], hi: ["Passive voice चुनें: 'Rohan kicked the ball.'", ["The ball was kicked by Rohan.", "The ball is kicked by Rohan.", "Rohan was kicked by the ball."]], ans: 0 },
+      { en: ["Identify the conjunction: 'I stayed home because it rained.'", ["stayed", "because", "rained"]], hi: ["समुच्चयबोधक (Conjunction) चुनें: 'I stayed home because it rained.'", ["stayed", "because", "rained"]], ans: 1 },
+      { en: ["Synonym of 'Enormous' is…", ["Tiny", "Gigantic", "Fragile"]], hi: ["'Enormous' का समानार्थी क्या है?", ["Tiny", "Gigantic", "Fragile"]], ans: 1 },
+      { en: ["Superlative degree of 'Bad' is…", ["Worse", "Worst", "Baddest"]], hi: ["'Bad' की Superlative degree क्या है?", ["Worse", "Worst", "Baddest"]], ans: 1 },
+      { en: ["A place where books are kept is a…", ["Laboratory", "Library", "Observatory"]], hi: ["जहाँ किताबें रखी जाती हैं, उसे क्या कहते हैं?", ["Laboratory", "Library", "Observatory"]], ans: 1 },
+      { en: ["Each of the players ____ given a medal.", ["was", "were", "have"]], hi: ["सही क्रिया चुनें: Each of the players ____ given a medal.", ["was", "were", "have"]], ans: 0 },
+      { en: ["Antonym of 'Generous' is…", ["Kind", "Selfish", "Helpful"]], hi: ["'Generous' (उदार) का विलोम क्या है?", ["Kind", "Selfish", "Helpful"]], ans: 1 },
+      { en: ["Which word is a homophone of 'Sea'?", ["See", "Saw", "Say"]], hi: ["'Sea' का समध्वनि (Homophone) शब्द कौन-सा है?", ["See", "Saw", "Say"]], ans: 0 }
+    ]
+  },
+
+  // SUBJECT 2: HINDI
+  2: {
+    1: [
+      { en: ["Opposite of 'दिन' (Day) is…", ["रात (Night)", "सुबह (Morning)", "धूप (Sunlight)"]], hi: ["'दिन' का विलोम शब्द क्या है?", ["रात", "सुबह", "धूप"]], ans: 0 },
+      { en: ["Meaning of 'जल' is…", ["आग (Fire)", "पानी (Water)", "हवा (Air)"]], hi: ["'जल' का अर्थ क्या होता है?", ["आग", "पानी", "हवा"]], ans: 1 },
+      { en: ["Which is the first vowel in Hindi?", ["आ", "अ", "इ"]], hi: ["हिंदी वर्णमाला का पहला स्वर कौन-सा है?", ["आ", "अ", "इ"]], ans: 1 },
+      { en: ["Opposite of 'बड़ा' (Big) is…", ["छोटा (Small)", "मोटा (Fat)", "ऊँचा (Tall)"]], hi: ["'बड़ा' का विलोम शब्द क्या है?", ["छोटा", "मोटा", "ऊँचा"]], ans: 0 },
+      { en: ["Which fruit is called the king of fruits in Hindi?", ["सेब (Apple)", "आम (Mango)", "केला (Banana)"]], hi: ["फलों का राजा किसे कहा जाता है?", ["सेब", "आम", "केला"]], ans: 1 },
+      { en: ["Opposite of 'हँसना' (Laugh) is…", ["रोना (Cry)", "गाना (Sing)", "सोना (Sleep)"]], hi: ["'हँसना' का विलोम शब्द क्या है?", ["रोना", "गाना", "सोना"]], ans: 0 },
+      { en: ["Which word starts with 'क'?", ["कमल (Lotus)", "गमला (Pot)", "घर (House)"]], hi: ["'क' अक्षर से शुरू होने वाला शब्द कौन-सा है?", ["कमल", "गमला", "घर"]], ans: 0 },
+      { en: ["Plural of 'तारा' (Star) is…", ["तारे", "तारी", "तारों"]], hi: ["'तारा' का बहुवचन क्या है?", ["तारे", "तारी", "तारों"]], ans: 0 },
+      { en: ["What colour is a parrot ('तोता')?", ["हरा (Green)", "नीला (Blue)", "काला (Black)"]], hi: ["तोते का रंग कैसा होता है?", ["हरा", "नीला", "काला"]], ans: 0 },
+      { en: ["Opposite of 'ऊपर' (Up) is…", ["नीचे (Down)", "आगे (Front)", "पास (Near)"]], hi: ["'ऊपर' का विलोम शब्द क्या है?", ["नीचे", "आगे", "पास"]], ans: 0 }
+    ],
+    2: [
+      { en: ["Opposite of 'मीठा' (Sweet) is…", ["खट्टा (Sour)", "नरम (Soft)", "अच्छा (Good)"]], hi: ["'मीठा' का विलोम शब्द क्या है?", ["खट्टा", "नरम", "अच्छा"]], ans: 0 },
+      { en: ["Plural of 'लड़का' (Boy) is…", ["लड़के", "लड़की", "लड़कों"]], hi: ["'लड़का' का बहुवचन क्या है?", ["लड़के", "लड़की", "लड़कों"]], ans: 0 },
+      { en: ["Synonym of 'सूरज' (Sun) is…", ["चाँद (Moon)", "रवि (Sun)", "तारा (Star)"]], hi: ["'सूरज' का पर्यायवाची शब्द क्या है?", ["चाँद", "रवि", "तारा"]], ans: 1 },
+      { en: ["Feminine gender of 'माता' is… (Trick: Opposite gender of 'पिता')", ["माता", "दादी", "चाची"]], hi: ["'पिता' का स्त्रीलिंग शब्द क्या है?", ["माता", "दादी", "चाची"]], ans: 0 },
+      { en: ["Which is a naming word (संज्ञा)?", ["दिल्ली", "दौड़ना", "सुंदर"]], hi: ["इनमें से संज्ञा शब्द कौन-सा है?", ["दिल्ली", "दौड़ना", "सुंदर"]], ans: 0 },
+      { en: ["Plural of 'किताब' (Book) is…", ["किताबें", "किताबी", "किताबों"]], hi: ["'किताब' का बहुवचन क्या है?", ["किताबें", "किताबी", "किताबों"]], ans: 0 },
+      { en: ["Opposite of 'सत्य' (Truth) is…", ["असत्य", "नया", "साफ़"]], hi: ["'सत्य' का विलोम क्या है?", ["असत्य", "नया", "साफ़"]], ans: 0 },
+      { en: ["Synonym of 'फूल' (Flower) is…", ["पुष्प", "पत्ता", "पेड़"]], hi: ["'फूल' का पर्यायवाची क्या है?", ["पुष्प", "पत्ता", "पेड़"]], ans: 0 },
+      { en: ["Which word has 'इ' (छोटी इ) matra?", ["किताब", "कील", "फूल"]], hi: ["किस शब्द में छोटी 'इ' की मात्रा है?", ["किताब", "कील", "फूल"]], ans: 0 },
+      { en: ["Opposite of 'मित्र' (Friend) is…", ["शत्रु", "भाई", "साथी"]], hi: ["'मित्र' का विलोम क्या है?", ["शत्रु", "भाई", "साथी"]], ans: 0 }
+    ],
+    3: [
+      { en: ["What does 'संज्ञा' (Noun) name?", ["Action", "Person, place or thing", "Quality"]], hi: ["'संज्ञा' किसे कहते हैं?", ["काम को", "व्यक्ति, वस्तु या स्थान के नाम को", "गुण को"]], ans: 1 },
+      { en: ["Synonym of 'आकाश' (Sky) is…", ["धरती", "गगन", "सागर"]], hi: ["'आकाश' का पर्यायवाची शब्द क्या है?", ["धरती", "गगन", "सागर"]], ans: 1 },
+      { en: ["Words used in place of a noun are called…", ["सर्वनाम", "विशेषण", "क्रिया"]], hi: ["संज्ञा के स्थान पर आने वाले शब्द क्या कहलाते हैं?", ["सर्वनाम", "विशेषण", "क्रिया"]], ans: 0 },
+      { en: ["Feminine form of 'शेर' (Lion) is…", ["शेरनी", "मोरनी", "हिरनी"]], hi: ["'शेर' का स्त्रीलिंग क्या है?", ["शेरनी", "मोरनी", "हिरनी"]], ans: 0 },
+      { en: ["Opposite of 'आलसी' (Lazy) is…", ["परिश्रमी", "कमज़ोर", "दुखी"]], hi: ["'आलसी' का विलोम शब्द क्या है?", ["परिश्रमी", "कमज़ोर", "दुखी"]], ans: 0 },
+      { en: ["One word for 'जो चित्र बनाता है' (Painter):", ["चित्रकार", "गायक", "लेखक"]], hi: ["'जो चित्र बनाता है' के लिए एक शब्द:", ["चित्रकार", "गायक", "लेखक"]], ans: 0 },
+      { en: ["Which is an action word (क्रिया)?", ["पढ़ना", "मेज़", "नीला"]], hi: ["इनमें से क्रिया शब्द कौन-सा है?", ["पढ़ना", "मेज़", "नीला"]], ans: 0 },
+      { en: ["Synonym of 'पृथ्वी' (Earth) is…", ["धरा", "अंबर", "पवन"]], hi: ["'पृथ्वी' का पर्यायवाची क्या है?", ["धरा", "अंबर", "पवन"]], ans: 0 },
+      { en: ["Plural of 'चिड़िया' (Bird) is…", ["चिड़ियाँ", "चिड़िये", "चिड़ियों"]], hi: ["'चिड़िया' का बहुवचन क्या है?", ["चिड़ियाँ", "चिड़िये", "चिड़ियों"]], ans: 0 },
+      { en: ["How many genders (लिंग) are there in Hindi?", ["दो (2)", "तीन (3)", "चार (4)"]], hi: ["हिंदी में लिंग के कितने भेद होते हैं?", ["दो", "तीन", "चार"]], ans: 0 }
+    ],
+    4: [
+      { en: ["Words that describe a noun or pronoun are…", ["विशेषण", "क्रिया", "कारक"]], hi: ["संज्ञा या सर्वनाम की विशेषता बताने वाले शब्द क्या कहलाते हैं?", ["विशेषण", "क्रिया", "कारक"]], ans: 0 },
+      { en: ["Meaning of idiom 'अक्ल का दुश्मन':", ["बहुत बुद्धिमान", "मूर्ख होना", "तेज़ दौड़ना"]], hi: ["मुहावरे 'अक्ल का दुश्मन' का क्या अर्थ है?", ["बहुत बुद्धिमान", "मूर्ख होना", "तेज़ दौड़ना"]], ans: 1 },
+      { en: ["Synonym of 'कमल' (Lotus) is…", ["पंकज", "समीर", "नभ"]], hi: ["'कमल' का पर्यायवाची शब्द कौन-सा है?", ["पंकज", "समीर", "नभ"]], ans: 0 },
+      { en: ["One word for 'जो कभी न मरे' (Immortal):", ["अमर", "अजर", "अटल"]], hi: ["'जो कभी न मरे' के लिए एक शब्द क्या है?", ["अमर", "अजर", "अटल"]], ans: 0 },
+      { en: ["Opposite of 'उपकार' (Kindness) is…", ["अपकार", "सत्कार", "आकार"]], hi: ["'उपकार' का विलोम शब्द क्या है?", ["अपकार", "सत्कार", "आकार"]], ans: 0 },
+      { en: ["Identify the pronoun in 'वह स्कूल जाता है':", ["वह", "स्कूल", "जाता है"]], hi: ["'वह स्कूल जाता है' में सर्वनाम शब्द कौन-सा है?", ["वह", "स्कूल", "जाता है"]], ans: 0 },
+      { en: ["How many main tenses (काल) are there in Hindi?", ["दो", "तीन", "पाँच"]], hi: ["हिंदी में काल के मुख्य कितने भेद हैं?", ["दो", "तीन", "पाँच"]], ans: 1 },
+      { en: ["Synonym of 'हवा' (Wind) is…", ["पवन", "अनल", "नीर"]], hi: ["'हवा' का पर्यायवाची शब्द क्या है?", ["पवन", "अनल", "नीर"]], ans: 0 },
+      { en: ["Correct spelling among these:", ["आशीर्वाद", "आशिर्वाद", "आर्शीवाद"]], hi: ["इनमें से शुद्ध वर्तनी वाला शब्द चुनें:", ["आशीर्वाद", "आशिर्वाद", "आर्शीवाद"]], ans: 0 },
+      { en: ["'ईमानदारी' is which type of noun?", ["व्यक्तिवाचक", "जातिवाचक", "भाववाचक"]], hi: ["'ईमानदारी' किस प्रकार की संज्ञा है?", ["व्यक्तिवाचक", "जातिवाचक", "भाववाचक"]], ans: 2 }
+    ],
+    5: [
+      { en: ["Meaning of idiom 'नौ दो ग्यारह होना':", ["गिनती करना", "भाग जाना", "मिलकर रहना"]], hi: ["'नौ दो ग्यारह होना' मुहावरे का अर्थ क्या है?", ["गिनती करना", "भाग जाना", "मिलकर रहना"]], ans: 1 },
+      { en: ["Sandhi-viched of 'विद्यालय':", ["विद्या + आलय", "विद्य + आलय", "विद्या + लय"]], hi: ["'विद्यालय' का सही संधि-विच्छेद क्या है?", ["विद्या + आलय", "विद्य + आलय", "विद्या + लय"]], ans: 0 },
+      { en: ["Synonym of 'अमृत' (Nectar) is…", ["सुधा", "गरल", "अनिल"]], hi: ["'अमृत' का पर्यायवाची शब्द क्या है?", ["सुधा", "गरल", "अनिल"]], ans: 0 },
+      { en: ["One word for 'जिसके आने की तिथि न हो' (Guest):", ["अतिथि", "अनाथ", "अगम्य"]], hi: ["'जिसके आने की तिथि निश्चित न हो' के लिए एक शब्द:", ["अतिथि", "अनाथ", "अगम्य"]], ans: 0 },
+      { en: ["Opposite of 'अनुकूल' (Favourable) is…", ["प्रतिकूल", "सुकूल", "अकूल"]], hi: ["'अनुकूल' का विलोम शब्द क्या है?", ["प्रतिकूल", "सुकूल", "अकूल"]], ans: 0 },
+      { en: ["Which prefix (उपसर्ग) is in 'अभिमान'?", ["अभि", "मान", "अ"]], hi: ["'अभिमान' शब्द में कौन-सा उपसर्ग लगा है?", ["अभि", "मान", "अ"]], ans: 0 },
+      { en: ["Which suffix (प्रत्यय) is in 'लिखावट'?", ["आवट", "लिख", "वट"]], hi: ["'लिखावट' शब्द में कौन-सा प्रत्यय है?", ["आवट", "लिख", "वट"]], ans: 0 },
+      { en: ["Identify the adjective in 'काला घोड़ा तेज़ दौड़ा':", ["काला", "घोड़ा", "दौड़ा"]], hi: ["'काला घोड़ा तेज़ दौड़ा' में विशेषण शब्द कौन-सा है?", ["काला", "घोड़ा", "दौड़ा"]], ans: 0 },
+      { en: ["Synonym of 'चंद्रमा' (Moon) is…", ["शशि", "दिनकर", "भानु"]], hi: ["'चंद्रमा' का पर्यायवाची शब्द कौन-सा है?", ["शशि", "दिनकर", "भानु"]], ans: 0 },
+      { en: ["Correct spelling of 'Ujjwal':", ["उज्ज्वल", "उज्वल", "उज्जवल"]], hi: ["शुद्ध वर्तनी चुनें:", ["उज्ज्वल", "उज्वल", "उज्जवल"]], ans: 0 }
+    ]
+  },
+
+  // SUBJECT 3: SCIENCE & EVS
+  3: {
+    1: [
+      { en: ["Which part of our body helps us see?", ["Eyes", "Ears", "Nose"]], hi: ["हमारे शरीर का कौन-सा अंग देखने में मदद करता है?", ["आँखें", "कान", "नाक"]], ans: 0 },
+      { en: ["Which animal gives us milk?", ["Cow", "Lion", "Crow"]], hi: ["हमें दूध किस जानवर से मिलता है?", ["गाय", "शेर", "कौआ"]], ans: 0 },
+      { en: ["Where do fish live?", ["In water", "On trees", "In the sky"]], hi: ["मछलियाँ कहाँ रहती हैं?", ["पानी में", "पेड़ों पर", "आसमान में"]], ans: 0 },
+      { en: ["We hear sounds with our…", ["Nose", "Ears", "Hands"]], hi: ["हम आवाज़ किससे सुनते हैं?", ["नाक से", "कान से", "हाथों से"]], ans: 1 },
+      { en: ["What gives us light and heat during the day?", ["Moon", "Sun", "Clouds"]], hi: ["दिन में हमें रोशनी और गर्मी कौन देता है?", ["चाँद", "सूरज", "बादल"]], ans: 1 },
+      { en: ["Which is a domestic (pet) animal?", ["Tiger", "Dog", "Bear"]], hi: ["इनमें से पालतू जानवर कौन-सा है?", ["बाघ", "कुत्ता", "भालू"]], ans: 1 },
+      { en: ["Plants need ____ and water to grow.", ["Sunlight", "Toys", "Plastic"]], hi: ["पौधों को बढ़ने के लिए पानी और ____ चाहिए।", ["धूप", "खिलौने", "प्लास्टिक"]], ans: 0 },
+      { en: ["How many legs does a bird have?", ["2", "4", "6"]], hi: ["पक्षी के कितने पैर होते हैं?", ["2", "4", "6"]], ans: 0 },
+      { en: ["Which season is very cold?", ["Summer", "Winter", "Monsoon"]], hi: ["किस मौसम में बहुत ठंड लगती है?", ["गर्मी", "सर्दी", "बरसात"]], ans: 1 },
+      { en: ["Which organ helps us smell flowers?", ["Tongue", "Nose", "Skin"]], hi: ["फूलों की खुशबू हम किससे सूँघते हैं?", ["जीभ से", "नाक से", "त्वचा से"]], ans: 1 }
+    ],
+    2: [
+      { en: ["Which part of a plant grows under the soil?", ["Leaf", "Root", "Flower"]], hi: ["पौधे का कौन-सा भाग मिट्टी के नीचे उगता है?", ["पत्ती", "जड़", "फूल"]], ans: 1 },
+      { en: ["Which animal gives us wool?", ["Sheep", "Horse", "Goat"]], hi: ["हमें ऊन किस जानवर से मिलती है?", ["भेड़", "घोड़ा", "बकरी"]], ans: 0 },
+      { en: ["Which planet do we live on?", ["Mars", "Earth", "Jupiter"]], hi: ["हम किस ग्रह पर रहते हैं?", ["मंगल", "पृथ्वी", "बृहस्पति"]], ans: 1 },
+      { en: ["How many sense organs do humans have?", ["3", "5", "7"]], hi: ["मनुष्य की कितनी ज्ञानेंद्रियाँ (Sense organs) होती हैं?", ["3", "5", "7"]], ans: 1 },
+      { en: ["A house made of ice is called an…", ["Igloo", "Tent", "Hut"]], hi: ["बर्फ़ से बने घर को क्या कहते हैं?", ["इग्लू", "तंबू", "झोपड़ी"]], ans: 0 },
+      { en: ["Which is a carnivorous (meat-eating) animal?", ["Deer", "Lion", "Rabbit"]], hi: ["इनमें से मांसाहारी जानवर कौन-सा है?", ["हिरण", "शेर", "खरगोश"]], ans: 1 },
+      { en: ["Where does a bird lay its eggs?", ["Den", "Nest", "Burrow"]], hi: ["पक्षी अपने अंडे कहाँ देता है?", ["माँद में", "घोंसले में", "बिल में"]], ans: 1 },
+      { en: ["What do we wear in the rainy season?", ["Woollen sweater", "Raincoat", "Silk saree"]], hi: ["बरसात के मौसम में हम क्या पहनते हैं?", ["ऊनी स्वेटर", "रेनकोट", "रेशमी साड़ी"]], ans: 1 },
+      { en: ["Which gas do humans breathe in?", ["Oxygen", "Smoke", "Helium"]], hi: ["मनुष्य साँस में कौन-सी गैस अंदर लेता है?", ["ऑक्सीजन", "धुआँ", "हीलियम"]], ans: 0 },
+      { en: ["Which is the largest land animal?", ["Giraffe", "Elephant", "Camel"]], hi: ["ज़मीन पर रहने वाला सबसे बड़ा जानवर कौन-सा है?", ["जिराफ़", "हाथी", "ऊँट"]], ans: 1 }
+    ],
+    3: [
+      { en: ["Which organ pumps blood in our body?", ["Brain", "Heart", "Stomach"]], hi: ["हमारे शरीर में रक्त (खून) कौन पंप करता है?", ["मस्तिष्क", "हृदय (दिल)", "पेट"]], ans: 1 },
+      { en: ["Leaves are green because of…", ["Chlorophyll", "Calcium", "Iron"]], hi: ["पत्तियाँ किसके कारण हरी होती हैं?", ["क्लोरोफिल", "कैल्शियम", "आयरन"]], ans: 0 },
+      { en: ["Water turns into ice on…", ["Heating", "Cooling", "Boiling"]], hi: ["पानी किस क्रिया से बर्फ़ बनता है?", ["गर्म करने पर", "ठंडा करने पर", "उबालने पर"]], ans: 1 },
+      { en: ["Which animal is an amphibian?", ["Frog", "Eagle", "Shark"]], hi: ["इनमें से उभयचर (जल और थल दोनों में रहने वाला) कौन है?", ["मेंढक", "बाज़", "शार्क"]], ans: 0 },
+      { en: ["Which planet is known as the Red Planet?", ["Venus", "Mars", "Saturn"]], hi: ["किस ग्रह को 'लाल ग्रह' कहा जाता है?", ["शुक्र", "मंगल", "शनि"]], ans: 1 },
+      { en: ["How many bones are in an adult human body?", ["106", "206", "306"]], hi: ["वयस्क मानव शरीर में कितनी हड्डियाँ होती हैं?", ["106", "206", "306"]], ans: 1 },
+      { en: ["Which part of a plant makes food?", ["Root", "Stem", "Leaf"]], hi: ["पौधे का कौन-सा भाग भोजन बनाता है?", ["जड़", "तना", "पत्ती"]], ans: 2 },
+      { en: ["The Sun rises in the…", ["West", "East", "North"]], hi: ["सूरज किस दिशा में उगता है?", ["पश्चिम", "पूर्व", "उत्तर"]], ans: 1 },
+      { en: ["Which vitamin do we get from sunlight?", ["Vitamin A", "Vitamin C", "Vitamin D"]], hi: ["धूप से हमें कौन-सा विटामिन मिलता है?", ["विटामिन A", "विटामिन C", "विटामिन D"]], ans: 2 },
+      { en: ["Which of these is a solid?", ["Milk", "Stone", "Air"]], hi: ["इनमें से ठोस (Solid) पदार्थ कौन-सा है?", ["दूध", "पत्थर", "हवा"]], ans: 1 }
+    ],
+    4: [
+      { en: ["Process by which plants make food is called…", ["Respiration", "Photosynthesis", "Evaporation"]], hi: ["पौधों द्वारा भोजन बनाने की प्रक्रिया क्या कहलाती है?", ["श्वसन", "प्रकाश संश्लेषण", "वाष्पीकरण"]], ans: 1 },
+      { en: ["Which gas do plants absorb from the air?", ["Oxygen", "Carbon dioxide", "Nitrogen"]], hi: ["पौधे हवा से कौन-सी गैस सोखते हैं?", ["ऑक्सीजन", "कार्बन डाइऑक्साइड", "नाइट्रोजन"]], ans: 1 },
+      { en: ["Which is the largest planet in our solar system?", ["Earth", "Saturn", "Jupiter"]], hi: ["हमारे सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?", ["पृथ्वी", "शनि", "बृहस्पति"]], ans: 2 },
+      { en: ["Animals without a backbone are called…", ["Vertebrates", "Invertebrates", "Mammals"]], hi: ["जिन जानवरों में रीढ़ की हड्डी नहीं होती, उन्हें क्या कहते हैं?", ["कशेरुकी", "अकशेरुकी", "स्तनधारी"]], ans: 1 },
+      { en: ["Digestion of food begins in the…", ["Mouth", "Heart", "Lungs"]], hi: ["भोजन का पाचन कहाँ से शुरू होता है?", ["मुँह से", "हृदय से", "फेफड़ों से"]], ans: 0 },
+      { en: ["What causes day and night on Earth?", ["Earth's rotation", "Moon's orbit", "Clouds"]], hi: ["पृथ्वी पर दिन और रात किस कारण होते हैं?", ["पृथ्वी के घूर्णन से", "चाँद की कक्षा से", "बादलों से"]], ans: 0 },
+      { en: ["Which nutrient helps build muscles?", ["Proteins", "Fats", "Sugar"]], hi: ["मांसपेशियाँ बनाने में कौन-सा पोषक तत्व मदद करता है?", ["प्रोटीन", "वसा", "चीनी"]], ans: 0 },
+      { en: ["Boiling point of pure water is…", ["50°C", "100°C", "150°C"]], hi: ["शुद्ध पानी का क्वथनांक (उबलने का तापमान) क्या है?", ["50°C", "100°C", "150°C"]], ans: 1 },
+      { en: ["Which force pulls objects toward the Earth?", ["Magnetism", "Gravity", "Friction"]], hi: ["कौन-सा बल वस्तुओं को पृथ्वी की ओर खींचता है?", ["चुंबकत्व", "गुरुत्वाकर्षण", "घर्षण"]], ans: 1 },
+      { en: ["A tadpole grows into a…", ["Fish", "Frog", "Butterfly"]], hi: ["टैडपोल बड़ा होकर क्या बनता है?", ["मछली", "मेंढक", "तितली"]], ans: 1 }
+    ],
+    5: [
+      { en: ["Which layer of atmosphere contains the ozone layer?", ["Troposphere", "Stratosphere", "Exosphere"]], hi: ["वायुमंडल की किस परत में ओज़ोन परत पाई जाती है?", ["क्षोभमंडल", "समतापमंडल", "बहिर्मंडल"]], ans: 1 },
+      { en: ["Deficiency of Vitamin C causes…", ["Rickets", "Scurvy", "Beriberi"]], hi: ["विटामिन C की कमी से कौन-सा रोग होता है?", ["रिकेट्स", "स्कर्वी", "बेरी-बेरी"]], ans: 1 },
+      { en: ["Which blood cells fight infections in our body?", ["Red blood cells", "White blood cells", "Platelets"]], hi: ["हमारे शरीर में संक्रमण से कौन-सी रक्त कोशिकाएँ लड़ती हैं?", ["लाल रक्त कोशिकाएँ", "श्वेत रक्त कोशिकाएँ", "प्लेटलेट्स"]], ans: 1 },
+      { en: ["A seed-bearing plant reproduces through…", ["Pollination", "Evaporation", "Condensation"]], hi: ["बीज वाले पौधों में प्रजनन किस प्रक्रिया से होता है?", ["परागण", "वाष्पीकरण", "संघनन"]], ans: 0 },
+      { en: ["Which planet has the most prominent ring system?", ["Mercury", "Mars", "Saturn"]], hi: ["किस ग्रह के चारों ओर सबसे स्पष्ट छल्ले (Rings) हैं?", ["बुध", "मंगल", "शनि"]], ans: 2 },
+      { en: ["Which simple machine is a ramp?", ["Pulley", "Inclined plane", "Lever"]], hi: ["ढलान (Ramp) किस प्रकार की सरल मशीन है?", ["घिरनी", "आनत तल", "उत्तोलक"]], ans: 1 },
+      { en: ["Which gas makes up about 78% of Earth's air?", ["Oxygen", "Nitrogen", "Carbon dioxide"]], hi: ["पृथ्वी की हवा में लगभग 78% कौन-सी गैस है?", ["ऑक्सीजन", "नाइट्रोजन", "कार्बन डाइऑक्साइड"]], ans: 1 },
+      { en: ["Which organ filters waste from the blood?", ["Kidneys", "Lungs", "Liver"]], hi: ["रक्त से अपशिष्ट पदार्थों को कौन-सा अंग छानता है?", ["गुर्दे (किडनी)", "फेफड़े", "यकृत"]], ans: 0 },
+      { en: ["Sound cannot travel through…", ["Water", "Steel", "Vacuum"]], hi: ["ध्वनि किस माध्यम से होकर नहीं गुज़र सकती?", ["पानी", "स्टील", "निर्वात (Vacuum)"]], ans: 2 },
+      { en: ["Which type of rock is formed from cooled lava?", ["Igneous", "Sedimentary", "Metamorphic"]], hi: ["ठंडे लावा से किस प्रकार की चट्टान बनती है?", ["आग्नेय (Igneous)", "अवसादी", "कायांतरित"]], ans: 0 }
+    ]
+  },
+
+  // SUBJECT 4: INDIA & GK
+  4: {
+    1: [
+      { en: ["What is the capital of India?", ["Mumbai", "New Delhi", "Kolkata"]], hi: ["भारत की राजधानी क्या है?", ["मुंबई", "नई दिल्ली", "कोलकाता"]], ans: 1 },
+      { en: ["Which is the national bird of India?", ["Peacock", "Parrot", "Crow"]], hi: ["भारत का राष्ट्रीय पक्षी कौन-सा है?", ["मोर", "तोता", "कौआ"]], ans: 0 },
+      { en: ["How many colours are in the Indian national flag?", ["2", "3", "5"]], hi: ["भारत के राष्ट्रीय ध्वज में कितने रंग हैं?", ["2", "3", "5"]], ans: 1 },
+      { en: ["Which festival is known as the festival of lights?", ["Holi", "Diwali", "Eid"]], hi: ["रोशनी का त्योहार किसे कहा जाता है?", ["होली", "दीपावली", "ईद"]], ans: 1 },
+      { en: ["Which is the national animal of India?", ["Lion", "Tiger", "Elephant"]], hi: ["भारत का राष्ट्रीय पशु कौन-सा है?", ["शेर", "बाघ", "हाथी"]], ans: 1 },
+      { en: ["Which is the national flower of India?", ["Rose", "Lotus", "Sunflower"]], hi: ["भारत का राष्ट्रीय फूल कौन-सा है?", ["गुलाब", "कमल", "सूरजमुखी"]], ans: 1 },
+      { en: ["Taj Mahal is located in…", ["Agra", "Jaipur", "Pune"]], hi: ["ताजमहल कहाँ स्थित है?", ["आगरा", "जयपुर", "पुणे"]], ans: 0 },
+      { en: ["Which festival is known as the festival of colours?", ["Diwali", "Holi", "Pongal"]], hi: ["रंगों का त्योहार कौन-सा है?", ["दीपावली", "होली", "पोंगल"]], ans: 1 },
+      { en: ["What is the currency of India?", ["Dollar", "Rupee", "Yen"]], hi: ["भारत की मुद्रा (Currency) क्या है?", ["डॉलर", "रुपया", "येन"]], ans: 1 },
+      { en: ["Which is the national fruit of India?", ["Apple", "Mango", "Banana"]], hi: ["भारत का राष्ट्रीय फल कौन-सा है?", ["सेब", "आम", "केला"]], ans: 1 }
+    ],
+    2: [
+      { en: ["Who is known as the Father of the Nation in India?", ["Mahatma Gandhi", "Jawaharlal Nehru", "Subhas Chandra Bose"]], hi: ["भारत में राष्ट्रपिता किसे कहा जाता है?", ["महात्मा गांधी", "जवाहरलाल नेहरू", "सुभाष चंद्र बोस"]], ans: 0 },
+      { en: ["How many spokes are in the Ashoka Chakra?", ["12", "24", "36"]], hi: ["अशोक चक्र में कितनी तीलियाँ होती हैं?", ["12", "24", "36"]], ans: 1 },
+      { en: ["When do we celebrate Independence Day in India?", ["26 January", "15 August", "2 October"]], hi: ["भारत में स्वतंत्रता दिवस कब मनाया जाता है?", ["26 जनवरी", "15 अगस्त", "2 अक्टूबर"]], ans: 1 },
+      { en: ["Which is the longest river in India?", ["Yamuna", "Ganga", "Kaveri"]], hi: ["भारत की सबसे लंबी नदी कौन-सी है?", ["यमुना", "गंगा", "कावेरी"]], ans: 1 },
+      { en: ["Which city is called the Pink City of India?", ["Jaipur", "Mumbai", "Bhopal"]], hi: ["भारत का 'गुलाबी शहर' (Pink City) किसे कहते हैं?", ["जयपुर", "मुंबई", "भोपाल"]], ans: 0 },
+      { en: ["Who was the first Prime Minister of India?", ["Sardar Patel", "Jawaharlal Nehru", "Dr. Rajendra Prasad"]], hi: ["भारत के प्रथम प्रधानमंत्री कौन थे?", ["सरदार पटेल", "जवाहरलाल नेहरू", "डॉ. राजेंद्र प्रसाद"]], ans: 1 },
+      { en: ["When is Republic Day celebrated in India?", ["15 August", "26 January", "5 September"]], hi: ["भारत में गणतंत्र दिवस कब मनाया जाता है?", ["15 अगस्त", "26 जनवरी", "5 सितंबर"]], ans: 1 },
+      { en: ["Which is the national tree of India?", ["Neem", "Banyan", "Peepal"]], hi: ["भारत का राष्ट्रीय वृक्ष कौन-सा है?", ["नीम", "बरगद", "पीपल"]], ans: 1 },
+      { en: ["Who wrote our national anthem 'Jana Gana Mana'?", ["Rabindranath Tagore", "Bankim Chandra", "Sarojini Naidu"]], hi: ["हमारा राष्ट्रगान 'जन गण मन' किसने लिखा?", ["रवींद्रनाथ टैगोर", "बंकिम चंद्र", "सरोजिनी नायडू"]], ans: 0 },
+      { en: ["Teacher's Day is celebrated on…", ["5 September", "14 November", "2 October"]], hi: ["शिक्षक दिवस कब मनाया जाता है?", ["5 सितंबर", "14 नवंबर", "2 अक्टूबर"]], ans: 0 }
+    ],
+    3: [
+      { en: ["How many states are there in India?", ["28", "29", "25"]], hi: ["भारत में कुल कितने राज्य हैं?", ["28", "29", "25"]], ans: 0 },
+      { en: ["Which is the smallest state of India by area?", ["Sikkim", "Goa", "Tripura"]], hi: ["क्षेत्रफल की दृष्टि से भारत का सबसे छोटा राज्य कौन-सा है?", ["सिक्किम", "गोवा", "त्रिपुरा"]], ans: 1 },
+      { en: ["Who was the first President of India?", ["Dr. Rajendra Prasad", "Dr. S. Radhakrishnan", "Dr. A.P.J. Abdul Kalam"]], hi: ["भारत के प्रथम राष्ट्रपति कौन थे?", ["डॉ. राजेंद्र प्रसाद", "डॉ. एस. राधाकृष्णन", "डॉ. ए.पी.जे. अब्दुल कलाम"]], ans: 0 },
+      { en: ["Which ocean lies to the south of India?", ["Pacific Ocean", "Indian Ocean", "Atlantic Ocean"]], hi: ["भारत के दक्षिण में कौन-सा महासागर स्थित है?", ["प्रशांत महासागर", "हिंद महासागर", "अटलांटिक महासागर"]], ans: 1 },
+      { en: ["Gateway of India is located in…", ["New Delhi", "Mumbai", "Chennai"]], hi: ["गेटवे ऑफ इंडिया कहाँ स्थित है?", ["नई दिल्ली", "मुंबई", "चेन्नई"]], ans: 1 },
+      { en: ["Which is the largest state of India by area?", ["Madhya Pradesh", "Rajasthan", "Maharashtra"]], hi: ["क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य कौन-सा है?", ["मध्य प्रदेश", "राजस्थान", "महाराष्ट्र"]], ans: 1 },
+      { en: ["Who is known as the Missile Man of India?", ["Dr. A.P.J. Abdul Kalam", "C.V. Raman", "Homi Bhabha"]], hi: ["भारत के 'मिसाइल मैन' के रूप में किसे जाना जाता है?", ["डॉ. ए.पी.जे. अब्दुल कलाम", "सी.वी. रमन", "होमी भाभा"]], ans: 0 },
+      { en: ["Which festival is the harvest festival of Tamil Nadu?", ["Onam", "Pongal", "Bihu"]], hi: ["तमिलनाडु का प्रमुख फसल त्योहार कौन-सा है?", ["ओणम", "पोंगल", "बिहू"]], ans: 1 },
+      { en: ["Where is the Hawa Mahal located?", ["Udaipur", "Jaipur", "Jodhpur"]], hi: ["हवा महल कहाँ स्थित है?", ["उदयपुर", "जयपुर", "जोधपुर"]], ans: 1 },
+      { en: ["How many Union Territories does India have?", ["7", "8", "9"]], hi: ["भारत में कितने केंद्र शासित प्रदेश हैं?", ["7", "8", "9"]], ans: 1 }
+    ],
+    4: [
+      { en: ["Who is known as the Iron Man of India?", ["Sardar Vallabhbhai Patel", "Bhagat Singh", "Lala Lajpat Rai"]], hi: ["भारत के 'लौह पुरुष' (Iron Man) किसे कहा जाता है?", ["सरदार वल्लभभाई पटेल", "भगत सिंह", "लाला लाजपत राय"]], ans: 0 },
+      { en: ["Which mountain range forms the northern border of India?", ["Aravalli", "Himalayas", "Vindhyas"]], hi: ["कौन-सी पर्वत श्रृंखला भारत की उत्तरी सीमा बनाती है?", ["अरावली", "हिमालय", "विंध्याचल"]], ans: 1 },
+      { en: ["Who composed the national song 'Vande Mataram'?", ["Rabindranath Tagore", "Bankim Chandra Chattopadhyay", "Munshi Premchand"]], hi: ["राष्ट्रीय गीत 'वंदे मातरम्' की रचना किसने की?", ["रवींद्रनाथ टैगोर", "बंकिम चंद्र चट्टोपाध्याय", "मुंशी प्रेमचंद"]], ans: 1 },
+      { en: ["Which city is known as the Silicon Valley of India?", ["Hyderabad", "Bengaluru", "Pune"]], hi: ["किस शहर को भारत की 'सिलिकॉन वैली' कहा जाता है?", ["हैदराबाद", "बेंगलुरु", "पुणे"]], ans: 1 },
+      { en: ["The Sun Temple is located at…", ["Konark", "Madurai", "Amritsar"]], hi: ["प्रसिद्ध सूर्य मंदिर कहाँ स्थित है?", ["कोणार्क", "मदुरै", "अमृतसर"]], ans: 0 },
+      { en: ["Which Indian state is famous for tea gardens?", ["Assam", "Gujarat", "Haryana"]], hi: ["कौन-सा भारतीय राज्य चाय के बागानों के लिए प्रसिद्ध है?", ["असम", "गुजरात", "हरियाणा"]], ans: 0 },
+      { en: ["What is the name of India's space agency?", ["NASA", "ISRO", "ESA"]], hi: ["भारत की अंतरिक्ष एजेंसी का नाम क्या है?", ["NASA", "ISRO", "ESA"]], ans: 1 },
+      { en: ["Which river is known as Dakshin Ganga?", ["Godavari", "Narmada", "Krishna"]], hi: ["किस नदी को 'दक्षिण गंगा' कहा जाता है?", ["गोदावरी", "नर्मदा", "कृष्णा"]], ans: 0 },
+      { en: ["Kaziranga National Park is famous for…", ["One-horned Rhinoceros", "Asiatic Lion", "Snow Leopard"]], hi: ["काजीरंगा राष्ट्रीय उद्यान किसके लिए प्रसिद्ध है?", ["एक सींग वाला गैंडा", "एशियाई शेर", "हिम तेंदुआ"]], ans: 0 },
+      { en: ["Who was the first woman Prime Minister of India?", ["Sarojini Naidu", "Indira Gandhi", "Pratibha Patil"]], hi: ["भारत की प्रथम महिला प्रधानमंत्री कौन थीं?", ["सरोजिनी नायडू", "इंदिरा गांधी", "प्रतिभा पाटिल"]], ans: 1 }
+    ],
+    5: [
+      { en: ["Who was the Chairman of the Drafting Committee of the Indian Constitution?", ["Dr. B.R. Ambedkar", "Jawaharlal Nehru", "Dr. Rajendra Prasad"]], hi: ["भारतीय संविधान की प्रारूप समिति के अध्यक्ष कौन थे?", ["डॉ. बी.आर. अंबेडकर", "जवाहरलाल नेहरू", "डॉ. राजेंद्र प्रसाद"]], ans: 0 },
+      { en: ["Which was India's first artificial satellite?", ["Bhaskara", "Aryabhata", "Rohini"]], hi: ["भारत का पहला कृत्रिम उपग्रह कौन-सा था?", ["भास्कर", "आर्यभट्ट", "रोहिणी"]], ans: 1 },
+      { en: ["In which year did India become a Republic?", ["1947", "1950", "1952"]], hi: ["भारत किस वर्ष गणतंत्र बना?", ["1947", "1950", "1952"]], ans: 1 },
+      { en: ["Which is the highest civilian award in India?", ["Padma Shri", "Bharat Ratna", "Padma Bhushan"]], hi: ["भारत का सर्वोच्च नागरिक सम्मान कौन-सा है?", ["पद्म श्री", "भारत रत्न", "पद्म भूषण"]], ans: 1 },
+      { en: ["Who was the first Indian to travel to space?", ["Kalpana Chawla", "Rakesh Sharma", "Sunita Williams"]], hi: ["अंतरिक्ष में जाने वाले प्रथम भारतीय कौन थे?", ["कल्पना चावला", "राकेश शर्मा", "सुनीता विलियम्स"]], ans: 1 },
+      { en: ["Where is the headquarters of ISRO located?", ["Mumbai", "Bengaluru", "Sriharikota"]], hi: ["ISRO का मुख्यालय कहाँ स्थित है?", ["मुंबई", "बेंगलुरु", "श्रीहरिकोटा"]], ans: 1 },
+      { en: ["Which classical dance form belongs to Kerala?", ["Kathakali", "Bharatanatyam", "Kuchipudi"]], hi: ["कथकली किस राज्य का शास्त्रीय नृत्य है?", ["केरल", "तमिलनाडु", "आंध्र प्रदेश"]], ans: 0 },
+      { en: ["Who won the Nobel Prize in Physics in 1930 from India?", ["Homi Bhabha", "C.V. Raman", "Satyendra Nath Bose"]], hi: ["1930 में भौतिकी का नोबेल पुरस्कार जीतने वाले भारतीय वैज्ञानिक कौन थे?", ["होमी भाभा", "सी.वी. रमन", "सत्येंद्र नाथ बोस"]], ans: 1 },
+      { en: ["Which desert is located in northwestern India?", ["Sahara", "Thar", "Gobi"]], hi: ["उत्तर-पश्चिमी भारत में कौन-सा मरुस्थल स्थित है?", ["सहारा", "थार", "गोबी"]], ans: 1 },
+      { en: ["What is the minimum age to vote in India?", ["18 years", "21 years", "25 years"]], hi: ["भारत में मतदान करने की न्यूनतम आयु क्या है?", ["18 वर्ष", "21 वर्ष", "25 वर्ष"]], ans: 0 }
+    ]
+  },
+
+  // SUBJECT 5: COMPUTER
+  5: {
+    1: [
+      { en: ["Which part of a computer looks like a TV screen?", ["Keyboard", "Monitor", "Mouse"]], hi: ["कंप्यूटर का कौन-सा भाग टीवी स्क्रीन जैसा दिखता है?", ["कीबोर्ड", "मॉनिटर", "माउस"]], ans: 1 },
+      { en: ["Which device is used to type letters and numbers?", ["Mouse", "Keyboard", "Speaker"]], hi: ["अक्षर और संख्याएँ टाइप करने के लिए क्या उपयोग होता है?", ["माउस", "कीबोर्ड", "स्पीकर"]], ans: 1 },
+      { en: ["Which computer part has the name of a small animal?", ["Mouse", "Monitor", "Printer"]], hi: ["कंप्यूटर के किस भाग का नाम एक छोटे जानवर जैसा है?", ["माउस", "मॉनिटर", "प्रिंटर"]], ans: 0 },
+      { en: ["Which device helps us listen to music on a computer?", ["Speaker", "Scanner", "Keyboard"]], hi: ["कंप्यूटर पर संगीत सुनने के लिए किसका उपयोग होता है?", ["स्पीकर", "स्कैनर", "कीबोर्ड"]], ans: 0 },
+      { en: ["A computer runs on…", ["Water", "Electricity", "Petrol"]], hi: ["कंप्यूटर किससे चलता है?", ["पानी से", "बिजली से", "पेट्रोल से"]], ans: 1 },
+      { en: ["Which key gives space between two words?", ["Enter key", "Spacebar", "Shift key"]], hi: ["दो शब्दों के बीच जगह देने के लिए कौन-सी कुंजी (Key) दबाते हैं?", ["एंटर की", "स्पेसबार", "शिफ्ट की"]], ans: 1 },
+      { en: ["Which device prints on paper?", ["Printer", "Mouse", "Monitor"]], hi: ["कागज़ पर छपाई (Print) करने के लिए किसका उपयोग होता है?", ["प्रिंटर", "माउस", "मॉनिटर"]], ans: 0 },
+      { en: ["Can we draw pictures on a computer?", ["Yes", "No", "Never"]], hi: ["क्या हम कंप्यूटर पर चित्र बना सकते हैं?", ["हाँ", "नहीं", "कभी नहीं"]], ans: 0 },
+      { en: ["A small computer you can carry in a bag is a…", ["Laptop", "Fridge", "Television"]], hi: ["बैग में ले जाया जा सकने वाला छोटा कंप्यूटर क्या कहलाता है?", ["लैपटॉप", "फ्रिज", "टेलीविज़न"]], ans: 0 },
+      { en: ["How should we sit in front of a computer?", ["Straight", "Lying down", "Jumping"]], hi: ["कंप्यूटर के सामने हमें कैसे बैठना चाहिए?", ["सीधे", "लेटकर", "कूदते हुए"]], ans: 0 }
+    ],
+    2: [
+      { en: ["Which part is called the 'Brain of the Computer'?", ["Monitor", "CPU", "Mouse"]], hi: ["कंप्यूटर का 'मस्तिष्क' (Brain) किसे कहा जाता है?", ["मॉनिटर", "CPU", "माउस"]], ans: 1 },
+      { en: ["Which key is used to erase text to the left?", ["Backspace", "Spacebar", "Caps Lock"]], hi: ["बाईं ओर के अक्षर मिटाने के लिए कौन-सी कुंजी उपयोग होती है?", ["बैकस्पेस", "स्पेसबार", "कैप्स लॉक"]], ans: 0 },
+      { en: ["Which key types capital letters?", ["Caps Lock", "Enter", "Esc"]], hi: ["बड़े अक्षर (Capital letters) टाइप करने के लिए कौन-सी कुंजी दबाते हैं?", ["कैप्स लॉक", "एंटर", "एस्केप"]], ans: 0 },
+      { en: ["Which tool in Paint is used to fill colour?", ["Eraser", "Fill with color (Bucket)", "Magnifier"]], hi: ["MS Paint में रंग भरने के लिए किस टूल का उपयोग होता है?", ["इरेज़र", "रंग भरें (बाल्टी)", "मैग्निफ़ायर"]], ans: 1 },
+      { en: ["How many buttons does a standard mouse have?", ["2 buttons & a scroll wheel", "10 buttons", "No buttons"]], hi: ["सामान्य माउस में क्या होता है?", ["2 बटन और एक स्क्रॉल व्हील", "10 बटन", "कोई बटन नहीं"]], ans: 0 },
+      { en: ["Which key moves the cursor to the next line?", ["Enter key", "Tab key", "Delete key"]], hi: ["अगली लाइन पर जाने के लिए कौन-सी कुंजी दबाते हैं?", ["एंटर की", "टैब की", "डिलीट की"]], ans: 0 },
+      { en: ["Keep your ____ secret when using a computer.", ["Password", "Pencil", "Name"]], hi: ["कंप्यूटर उपयोग करते समय अपना ____ गुप्त रखें।", ["पासवर्ड", "पेंसिल", "नाम"]], ans: 0 },
+      { en: ["A computer works very ____ and without mistakes.", ["Slowly", "Fast", "Sleepily"]], hi: ["कंप्यूटर बहुत ____ और बिना गलती के काम करता है।", ["धीरे", "तेज़", "सुस्ती से"]], ans: 1 },
+      { en: ["Which device is used for video calls?", ["Webcam", "Printer", "Joystick"]], hi: ["वीडियो कॉल करने के लिए किस डिवाइस का उपयोग होता है?", ["वेबकैम", "प्रिंटर", "जॉयस्टिक"]], ans: 0 },
+      { en: ["Before switching off a computer, we should…", ["Shut it down properly", "Pull the plug directly", "Hit the screen"]], hi: ["कंप्यूटर बंद करने से पहले हमें क्या करना चाहिए?", ["सही तरीके से Shut down करें", "सीधे प्लग खींच दें", "स्क्रीन पर मारें"]], ans: 0 }
+    ],
+    3: [
+      { en: ["What is the full form of CPU?", ["Central Processing Unit", "Computer Power Unit", "Control Program Utility"]], hi: ["CPU का पूरा नाम क्या है?", ["सेंट्रल प्रोसेसिंग यूनिट", "कंप्यूटर पावर यूनिट", "कंट्रोल प्रोग्राम यूटिलिटी"]], ans: 0 },
+      { en: ["Which of these is an input device?", ["Monitor", "Keyboard", "Printer"]], hi: ["इनमें से इनपुट डिवाइस (Input device) कौन-सा है?", ["मॉनिटर", "कीबोर्ड", "प्रिंटर"]], ans: 1 },
+      { en: ["Which of these is an output device?", ["Mouse", "Scanner", "Monitor"]], hi: ["इनमें से आउटपुट डिवाइस (Output device) कौन-सा है?", ["माउस", "स्कैनर", "मॉनिटर"]], ans: 2 },
+      { en: ["The parts of a computer we can touch and feel are called…", ["Software", "Hardware", "Internet"]], hi: ["कंप्यूटर के वे भाग जिन्हें हम छू सकते हैं, क्या कहलाते हैं?", ["सॉफ़्टवेयर", "हार्डवेयर", "इंटरनेट"]], ans: 1 },
+      { en: ["What is the small arrow on the computer screen called?", ["Cursor / Pointer", "Icon", "Folder"]], hi: ["कंप्यूटर स्क्रीन पर दिखने वाले छोटे तीर को क्या कहते हैं?", ["कर्सर / पॉइंटर", "आइकन", "फ़ोल्डर"]], ans: 0 },
+      { en: ["Which program is used to type letters and stories?", ["MS Word", "MS Paint", "Calculator"]], hi: ["पत्र और कहानियाँ टाइप करने के लिए किस प्रोग्राम का उपयोग होता है?", ["MS Word", "MS Paint", "कैलकुलेटर"]], ans: 0 },
+      { en: ["Small pictures on the desktop are called…", ["Icons", "Files", "Menus"]], hi: ["डेस्कटॉप पर दिखने वाले छोटे चित्रों को क्या कहते हैं?", ["आइकन", "फ़ाइलें", "मेनू"]], ans: 0 },
+      { en: ["Which shortcut key is used to Save a file?", ["Ctrl + S", "Ctrl + P", "Ctrl + C"]], hi: ["फ़ाइल सेव (Save) करने की शॉर्टकट कुंजी क्या है?", ["Ctrl + S", "Ctrl + P", "Ctrl + C"]], ans: 0 },
+      { en: ["A strong password should be…", ["12345", "Your own name", "Long with letters & numbers"]], hi: ["एक मज़बूत पासवर्ड कैसा होना चाहिए?", ["12345", "आपका अपना नाम", "अक्षरों और अंकों वाला लंबा पासवर्ड"]], ans: 2 },
+      { en: ["Who should you tell if something online makes you uncomfortable?", ["A trusted adult", "A stranger", "Nobody"]], hi: ["ऑनलाइन कुछ गलत लगे तो किसे बताना चाहिए?", ["विश्वसनीय बड़े व्यक्ति को", "अजनबी को", "किसी को नहीं"]], ans: 0 }
+    ],
+    4: [
+      { en: ["Which memory is temporary in a computer?", ["ROM", "RAM", "Hard Disk"]], hi: ["कंप्यूटर में कौन-सी मेमोरी अस्थायी (Temporary) होती है?", ["ROM", "RAM", "हार्ड डिस्क"]], ans: 1 },
+      { en: ["What is the full form of RAM?", ["Random Access Memory", "Read All Memory", "Run Active Memory"]], hi: ["RAM का पूरा नाम क्या है?", ["रैंडम एक्सेस मेमोरी", "रीड ऑल मेमोरी", "रन एक्टिव मेमोरी"]], ans: 0 },
+      { en: ["Which shortcut key copies selected text?", ["Ctrl + X", "Ctrl + C", "Ctrl + V"]], hi: ["चुने हुए टेक्स्ट को कॉपी करने की शॉर्टकट कुंजी क्या है?", ["Ctrl + X", "Ctrl + C", "Ctrl + V"]], ans: 1 },
+      { en: ["A network that connects computers worldwide is the…", ["Internet", "Bluetooth", "Keyboard"]], hi: ["दुनिया भर के कंप्यूटरों को जोड़ने वाला नेटवर्क क्या कहलाता है?", ["इंटरनेट", "ब्लूटूथ", "कीबोर्ड"]], ans: 0 },
+      { en: ["Which is an example of an Operating System?", ["Windows", "MS Word", "Google Chrome"]], hi: ["इनमें से ऑपरेटिंग सिस्टम (Operating System) का उदाहरण कौन-सा है?", ["Windows", "MS Word", "Google Chrome"]], ans: 0 },
+      { en: ["Which shortcut key pastes copied content?", ["Ctrl + V", "Ctrl + Z", "Ctrl + A"]], hi: ["कॉपी की गई सामग्री पेस्ट करने की शॉर्टकट कुंजी क्या है?", ["Ctrl + V", "Ctrl + Z", "Ctrl + A"]], ans: 0 },
+      { en: ["1 Byte = ____ Bits", ["4", "8", "16"]], hi: ["1 बाइट (Byte) = ____ बिट्स (Bits)", ["4", "8", "16"]], ans: 1 },
+      { en: ["Which device scans paper documents into digital images?", ["Printer", "Scanner", "Projector"]], hi: ["कागज़ के दस्तावेज़ों को डिजिटल इमेज में बदलने वाला डिवाइस कौन-सा है?", ["प्रिंटर", "स्कैनर", "प्रोजेक्टर"]], ans: 1 },
+      { en: ["Which software is used to browse websites?", ["Web Browser", "Media Player", "Antivirus"]], hi: ["वेबसाइट देखने के लिए किस सॉफ़्टवेयर का उपयोग होता है?", ["वेब ब्राउज़र", "मीडिया प्लेयर", "एंटीवायरस"]], ans: 0 },
+      { en: ["Shortcut key to Undo the last action is…", ["Ctrl + Y", "Ctrl + Z", "Ctrl + U"]], hi: ["पिछले कार्य को वापस (Undo) करने की शॉर्टकट कुंजी क्या है?", ["Ctrl + Y", "Ctrl + Z", "Ctrl + U"]], ans: 1 }
+    ],
+    5: [
+      { en: ["Who is known as the 'Father of Computers'?", ["Charles Babbage", "Alan Turing", "Bill Gates"]], hi: ["'कंप्यूटर का जनक' किसे कहा जाता है?", ["चार्ल्स बैबेज", "एलन ट्यूरिंग", "बिल गेट्स"]], ans: 0 },
+      { en: ["Which software is used to create presentations with slides?", ["MS Excel", "MS PowerPoint", "MS Access"]], hi: ["स्लाइड्स के साथ प्रेजेंटेशन बनाने के लिए किस सॉफ़्टवेयर का उपयोग होता है?", ["MS Excel", "MS PowerPoint", "MS Access"]], ans: 1 },
+      { en: ["What does URL stand for?", ["Uniform Resource Locator", "Universal Radio Link", "User Remote Login"]], hi: ["URL का पूरा नाम क्या है?", ["यूनिफ़ॉर्म रिसोर्स लोकेटर", "यूनिवर्सल रेडियो लिंक", "यूज़र रिमोट लॉगिन"]], ans: 0 },
+      { en: ["1 Kilobyte (KB) = ____ Bytes", ["100", "1000", "1024"]], hi: ["1 किलोबाइट (KB) = ____ बाइट्स", ["100", "1000", "1024"]], ans: 2 },
+      { en: ["Which program protects a computer from viruses?", ["Antivirus", "Spreadsheet", "Compiler"]], hi: ["कौन-सा प्रोग्राम कंप्यूटर को वायरस से बचाता है?", ["एंटीवायरस", "स्प्रेडशीट", "कंपाइलर"]], ans: 0 },
+      { en: ["In MS Excel, rows and columns meet to form a…", ["Slide", "Cell", "Page"]], hi: ["MS Excel में पंक्तियाँ (Rows) और स्तंभ (Columns) मिलकर क्या बनाते हैं?", ["स्लाइड", "सेल (Cell)", "पेज"]], ans: 1 },
+      { en: ["Binary number system uses only which two digits?", ["0 and 1", "1 and 2", "0 and 9"]], hi: ["बाइनरी संख्या प्रणाली में केवल किन दो अंकों का उपयोग होता है?", ["0 और 1", "1 और 2", "0 और 9"]], ans: 0 },
+      { en: ["Which key starts a slideshow from the first slide in PowerPoint?", ["F1", "F5", "F12"]], hi: ["PowerPoint में पहली स्लाइड से स्लाइडशो शुरू करने की कुंजी कौन-सी है?", ["F1", "F5", "F12"]], ans: 1 },
+      { en: ["What is the main page of a website called?", ["Home Page", "End Page", "Cover Note"]], hi: ["किसी वेबसाइट के मुख्य पृष्ठ (Main page) को क्या कहते हैं?", ["होम पेज", "एंड पेज", "कवर नोट"]], ans: 0 },
+      { en: ["Which generation of computers introduced microprocessors?", ["First", "Second", "Fourth"]], hi: ["कंप्यूटर की किस पीढ़ी में माइक्रोप्रोसेसर का उपयोग शुरू हुआ?", ["पहली", "दूसरी", "चौथी"]], ans: 2 }
+    ]
+  },
+
+  // SUBJECT 6: BRAIN TEASERS
+  6: {
+    1: [
+      { en: ["What comes next: 1, 2, 3, 4, __?", ["5", "6", "7"]], hi: ["आगे क्या आएगा: 1, 2, 3, 4, __?", ["5", "6", "7"]], ans: 0 },
+      { en: ["Which one is different?", ["Apple", "Banana", "Car"]], hi: ["इनमें से अलग क्या है?", ["सेब", "केला", "कार"]], ans: 2 },
+      { en: ["Which shape has no corners?", ["Square", "Circle", "Triangle"]], hi: ["किस आकार का कोई कोना नहीं होता?", ["वर्ग", "गोला (वृत्त)", "त्रिभुज"]], ans: 1 },
+      { en: ["What has hands and a face, but no arms or legs?", ["A clock", "A tree", "A book"]], hi: ["किसका चेहरा और सुइयाँ (हाथ) हैं, पर पैर नहीं?", ["घड़ी", "पेड़", "किताब"]], ans: 0 },
+      { en: ["What comes next: Red, Blue, Red, Blue, __?", ["Green", "Red", "Yellow"]], hi: ["आगे क्या आएगा: लाल, नीला, लाल, नीला, __?", ["हरा", "लाल", "पीला"]], ans: 1 },
+      { en: ["Which animal has a very long neck?", ["Dog", "Giraffe", "Cat"]], hi: ["किस जानवर की गर्दन बहुत लंबी होती है?", ["कुत्ता", "जिराफ़", "बिल्ली"]], ans: 1 },
+      { en: ["If you have 3 candies and eat 1, how many are left?", ["1", "2", "3"]], hi: ["यदि आपके पास 3 टॉफ़ी हैं और आप 1 खा लें, तो कितनी बचेंगी?", ["1", "2", "3"]], ans: 1 },
+      { en: ["Which one can fly?", ["Fish", "Crow", "Cow"]], hi: ["इनमें से कौन उड़ सकता है?", ["मछली", "कौआ", "गाय"]], ans: 1 },
+      { en: ["What gets wetter as it dries you?", ["Towel", "Comb", "Shoe"]], hi: ["जो आपको सुखाते-सुखाते खुद गीला हो जाता है, वह क्या है?", ["तौलिया", "कंघी", "जूता"]], ans: 0 },
+      { en: ["How many moons does Earth have?", ["1", "2", "5"]], hi: ["पृथ्वी के कितने चंद्रमा हैं?", ["1", "2", "5"]], ans: 0 }
+    ],
+    2: [
+      { en: ["What comes next: 2, 4, 6, 8, __?", ["9", "10", "12"]], hi: ["आगे क्या आएगा: 2, 4, 6, 8, __?", ["9", "10", "12"]], ans: 1 },
+      { en: ["Today is Monday. Tomorrow will be…", ["Sunday", "Tuesday", "Friday"]], hi: ["आज सोमवार है। कल कौन-सा दिन होगा?", ["रविवार", "मंगलवार", "शुक्रवार"]], ans: 1 },
+      { en: ["Which one does not belong?", ["Rose", "Lily", "Potato"]], hi: ["इनमें से कौन समूह से अलग है?", ["गुलाब", "कमल", "आलू"]], ans: 2 },
+      { en: ["What has keys that open no locks?", ["A piano", "A door", "A box"]], hi: ["किसमें चाबियाँ (Keys) होती हैं पर वह कोई ताला नहीं खोलती?", ["पियानो / कीबोर्ड", "दरवाज़ा", "संदूक"]], ans: 0 },
+      { en: ["5, 10, 15, __?", ["18", "20", "25"]], hi: ["5, 10, 15, __?", ["18", "20", "25"]], ans: 1 },
+      { en: ["Which is heavier: 1 kg of cotton or 1 kg of stones?", ["1 kg stones", "1 kg cotton", "Both weigh the same"]], hi: ["1 किलो रुई और 1 किलो पत्थर में कौन भारी है?", ["1 किलो पत्थर", "1 किलो रुई", "दोनों बराबर हैं"]], ans: 2 },
+      { en: ["What goes up when rain comes down?", ["An umbrella", "A ball", "A shoe"]], hi: ["जब बारिश नीचे आती है तो क्या ऊपर जाता है?", ["छाता", "गेंद", "जूता"]], ans: 0 },
+      { en: ["Find the missing letter: A, C, E, __", ["F", "G", "H"]], hi: ["छूटा हुआ अक्षर बताएं: A, C, E, __", ["F", "G", "H"]], ans: 1 },
+      { en: ["Yesterday was Friday. Today is…", ["Thursday", "Saturday", "Sunday"]], hi: ["कल शुक्रवार था। आज कौन-सा दिन है?", ["गुरुवार", "शनिवार", "रविवार"]], ans: 1 },
+      { en: ["What has teeth but cannot bite?", ["A comb", "A lion", "A fork"]], hi: ["किसके दाँत होते हैं पर वह काट नहीं सकता?", ["कंघी", "शेर", "काँटा"]], ans: 0 }
+    ],
+    3: [
+      { en: ["What comes next: 10, 20, 30, __, 50?", ["35", "40", "45"]], hi: ["आगे क्या आएगा: 10, 20, 30, __, 50?", ["35", "40", "45"]], ans: 1 },
+      { en: ["I have cities, but no houses; rivers, but no water. What am I?", ["A map", "A forest", "A cloud"]], hi: ["मुझमें शहर हैं पर घर नहीं, नदियाँ हैं पर पानी नहीं। मैं क्या हूँ?", ["नक्शा (Map)", "जंगल", "बादल"]], ans: 0 },
+      { en: ["Odd one out: Square, Triangle, Circle, Cube", ["Square", "Circle", "Cube"]], hi: ["अलग आकृति चुनें: वर्ग, त्रिभुज, वृत्त, घन (Cube)", ["वर्ग", "वृत्त", "घन (Cube)"]], ans: 2 },
+      { en: ["If 3 cats catch 3 mice in 3 minutes, how long for 1 cat to catch 1 mouse?", ["1 minute", "3 minutes", "9 minutes"]], hi: ["यदि 3 बिल्लियाँ 3 चूहे 3 मिनट में पकड़ती हैं, तो 1 बिल्ली 1 चूहा कितनी देर में पकड़ेगी?", ["1 मिनट", "3 मिनट", "9 मिनट"]], ans: 1 },
+      { en: ["Complete the pattern: 1, 4, 9, 16, __", ["20", "25", "30"]], hi: ["पैटर्न पूरा करें: 1, 4, 9, 16, __", ["20", "25", "30"]], ans: 1 },
+      { en: ["What can you catch, but never throw?", ["A ball", "A cold", "A stick"]], hi: ["आप किसे पकड़ सकते हैं, पर फेंक नहीं सकते?", ["गेंद", "सर्दी-जुकाम", "छड़ी"]], ans: 1 },
+      { en: ["Aarav is taller than Kabir. Kabir is taller than Dev. Who is shortest?", ["Aarav", "Kabir", "Dev"]], hi: ["आरव कबीर से लंबा है। कबीर देव से लंबा है। सबसे छोटा कौन है?", ["आरव", "कबीर", "देव"]], ans: 2 },
+      { en: ["How many months have 28 days?", ["1", "6", "All 12"]], hi: ["कितने महीनों में 28 दिन होते हैं?", ["1", "6", "सभी 12 महीनों में"]], ans: 2 },
+      { en: ["What word becomes shorter when you add two letters to it?", ["Short", "Long", "Tall"]], hi: ["किस शब्द में दो अक्षर जोड़ने पर वह 'छोटा' (Short) बन जाता है?", ["Short", "Long", "Tall"]], ans: 0 },
+      { en: ["Find the missing number: 2, 6, 12, 20, __", ["28", "30", "32"]], hi: ["लुप्त संख्या बताएं: 2, 6, 12, 20, __", ["28", "30", "32"]], ans: 1 }
+    ],
+    4: [
+      { en: ["If CAT = 3-1-20, then BAT = ?", ["2-1-20", "1-2-20", "2-2-20"]], hi: ["यदि CAT = 3-1-20 है, तो BAT = ?", ["2-1-20", "1-2-20", "2-2-20"]], ans: 0 },
+      { en: ["What comes next: 1, 1, 2, 3, 5, 8, __?", ["11", "13", "15"]], hi: ["आगे क्या आएगा: 1, 1, 2, 3, 5, 8, __?", ["11", "13", "15"]], ans: 1 },
+      { en: ["Doctor is to Hospital as Teacher is to…", ["Bank", "School", "Market"]], hi: ["डॉक्टर : अस्पताल :: शिक्षक : ____", ["बैंक", "विद्यालय", "बाज़ार"]], ans: 1 },
+      { en: ["A clock shows 3:15. What is the angle between the hands?", ["0°", "7.5°", "90°"]], hi: ["घड़ी में 3:15 बजे हैं। दोनों सुइयों के बीच कितना कोण होगा?", ["0°", "7.5°", "90°"]], ans: 1 },
+      { en: ["Odd one out: Mercury, Venus, Moon, Mars", ["Venus", "Moon", "Mars"]], hi: ["अलग चुनें: बुध, शुक्र, चंद्रमा, मंगल", ["शुक्र", "चंद्रमा", "मंगल"]], ans: 1 },
+      { en: ["You enter a dark room with one match. What do you light first?", ["Candle", "Lamp", "The match"]], hi: ["आप एक माचिस लेकर अंधेरे कमरे में जाते हैं। सबसे पहले क्या जलाएंगे?", ["मोमबत्ती", "दीपक", "माचिस की तीली"]], ans: 2 },
+      { en: ["How many triangles are in a square divided by both diagonals?", ["4", "6", "8"]], hi: ["दोनों विकर्णों से बँटे एक वर्ग में कुल कितने त्रिभुज होते हैं?", ["4", "6", "8"]], ans: 2 },
+      { en: ["If you reverse 'STOP', you get…", ["POTS", "TOPS", "SPOT"]], hi: ["'STOP' को उल्टा लिखने पर क्या शब्द बनता है?", ["POTS", "TOPS", "SPOT"]], ans: 0 },
+      { en: ["What belongs to you, yet everyone else uses it more?", ["Your name", "Your bag", "Your shoe"]], hi: ["वह क्या है जो आपका है, पर दूसरे लोग उसका उपयोग आपसे ज़्यादा करते हैं?", ["आपका नाम", "आपका बैग", "आपका जूता"]], ans: 0 },
+      { en: ["Find the next term: Z, X, V, T, __", ["S", "R", "Q"]], hi: ["अगला अक्षर बताएं: Z, X, V, T, __", ["S", "R", "Q"]], ans: 1 }
+    ],
+    5: [
+      { en: ["A farmer has 17 sheep. All but 9 run away. How many are left?", ["8", "9", "17"]], hi: ["एक किसान के पास 17 भेड़ें हैं। 9 को छोड़कर सब भाग गईं। कितनी बचीं?", ["8", "9", "17"]], ans: 1 },
+      { en: ["If 5 machines take 5 minutes to make 5 widgets, how long for 100 machines to make 100 widgets?", ["5 minutes", "100 minutes", "20 minutes"]], hi: ["यदि 5 मशीनें 5 मिनट में 5 खिलौने बनाती हैं, तो 100 मशीनें 100 खिलौने कितनी देर में बनाएंगी?", ["5 मिनट", "100 मिनट", "20 मिनट"]], ans: 0 },
+      { en: ["What comes next: 2, 3, 5, 7, 11, 13, __?", ["15", "17", "19"]], hi: ["आगे क्या आएगा: 2, 3, 5, 7, 11, 13, __?", ["15", "17", "19"]], ans: 1 },
+      { en: ["Pointing to a photo, Riya says, 'He is the only son of my grandfather's only son.' Who is he?", ["Riya's father", "Riya's brother", "Riya's uncle"]], hi: ["एक तस्वीर की ओर इशारा करते हुए रिया कहती है, 'वह मेरे दादाजी के इकलौते बेटे का इकलौता बेटा है।' वह कौन है?", ["रिया के पिता", "रिया का भाई", "रिया के चाचा"]], ans: 1 },
+      { en: ["How many times does the digit 9 appear between 1 and 100?", ["10", "19", "20"]], hi: ["1 से 100 के बीच अंक 9 कितनी बार आता है?", ["10", "19", "20"]], ans: 2 },
+      { en: ["Book is to Author as Statue is to…", ["Painter", "Sculptor", "Poet"]], hi: ["पुस्तक : लेखक :: मूर्ति : ____", ["चित्रकार", "मूर्तिकार", "कवि"]], ans: 1 },
+      { en: ["What is the next number: 3, 9, 27, 81, __?", ["162", "243", "324"]], hi: ["अगली संख्या क्या होगी: 3, 9, 27, 81, __?", ["162", "243", "324"]], ans: 1 },
+      { en: ["A lily pad doubles in size every day. If it covers a pond in 20 days, when was it half-covered?", ["Day 10", "Day 19", "Day 15"]], hi: ["एक कमल का पत्ता रोज़ आकार में दोगुना होता है। यदि 20 दिन में तालाब पूरा भरता है, तो आधा कब भरा था?", ["10वें दिन", "19वें दिन", "15वें दिन"]], ans: 1 },
+      { en: ["Which number is the odd one out: 16, 25, 36, 48, 64?", ["25", "48", "64"]], hi: ["इनमें से अलग संख्या चुनें: 16, 25, 36, 48, 64", ["25", "48", "64"]], ans: 1 },
+      { en: ["If NORTH is coded as SOUTH, and EAST as WEST, where does the sun rise?", ["West", "East", "North"]], hi: ["यदि उत्तर को दक्षिण और पूर्व को पश्चिम कहा जाए, तो सूरज किस दिशा में उगेगा?", ["पश्चिम", "पूर्व", "उत्तर"]], ans: 0 }
+    ]
+  },
+
+  // SUBJECT 7: GOOD HABITS
+  7: {
+    1: [
+      { en: ["What should we do before eating food?", ["Wash hands", "Watch TV", "Sleep"]], hi: ["खाना खाने से पहले हमें क्या करना चाहिए?", ["हाथ धोना", "टीवी देखना", "सोना"]], ans: 0 },
+      { en: ["How many times should we brush our teeth daily?", ["Once", "Twice", "Never"]], hi: ["हमें दिन में कितनी बार दाँत साफ़ करने चाहिए?", ["एक बार", "दो बार", "कभी नहीं"]], ans: 1 },
+      { en: ["Where should we throw paper waste?", ["On the floor", "In the dustbin", "On the road"]], hi: ["कागज़ का कचरा हमें कहाँ डालना चाहिए?", ["फ़र्श पर", "कूड़ेदान में", "सड़क पर"]], ans: 1 },
+      { en: ["When someone gives you a gift, say…", ["Thank you", "Go away", "Nothing"]], hi: ["जब कोई आपको उपहार दे, तो क्या कहना चाहिए?", ["धन्यवाद (Thank you)", "चले जाओ", "कुछ नहीं"]], ans: 0 },
+      { en: ["We should wake up ____ in the morning.", ["Late", "Early", "At noon"]], hi: ["हमें सुबह ____ उठना चाहिए।", ["देर से", "जल्दी", "दोपहर में"]], ans: 1 },
+      { en: ["Which food is healthy for us?", ["Fresh fruits", "Too many candies", "Stale chips"]], hi: ["हमारे लिए कौन-सा भोजन स्वस्थ है?", ["ताज़े फल", "बहुत सारी टॉफ़ी", "बासी चिप्स"]], ans: 0 },
+      { en: ["Should we share our toys with friends?", ["Yes", "No", "Break them"]], hi: ["क्या हमें दोस्तों के साथ खिलौने बाँटकर खेलने चाहिए?", ["हाँ", "नहीं", "तोड़ देने चाहिए"]], ans: 0 },
+      { en: ["Before crossing a road, we should…", ["Look both ways", "Run fast", "Close eyes"]], hi: ["सड़क पार करने से पहले हमें क्या करना चाहिए?", ["दोनों तरफ़ देखें", "तेज़ दौड़ें", "आँखें बंद करें"]], ans: 0 },
+      { en: ["When you make a mistake, say…", ["Sorry", "Hurray", "Bye"]], hi: ["गलती होने पर क्या कहना चाहिए?", ["माफ़ कीजिए (Sorry)", "हुर्रे", "बाय"]], ans: 0 },
+      { en: ["We should take a bath…", ["Every day", "Once a month", "Never"]], hi: ["हमें कब नहाना चाहिए?", ["रोज़ाना", "महीने में एक बार", "कभी नहीं"]], ans: 0 }
+    ],
+    2: [
+      { en: ["How can we save water while brushing?", ["Close the tap", "Leave tap open", "Play with water"]], hi: ["ब्रश करते समय हम पानी कैसे बचा सकते हैं?", ["नल बंद रखकर", "नल खुला छोड़कर", "पानी से खेलकर"]], ans: 0 },
+      { en: ["Which traffic light tells vehicles to STOP?", ["Green", "Red", "Yellow"]], hi: ["कौन-सी ट्रैफ़िक लाइट वाहनों को रुकने के लिए कहती है?", ["हरी", "लाल", "पीली"]], ans: 1 },
+      { en: ["Where should we walk on a busy road?", ["On the footpath", "In the middle", "On the divider"]], hi: ["व्यस्त सड़क पर हमें कहाँ चलना चाहिए?", ["फ़ुटपाथ पर", "सड़क के बीच में", "डिवाइडर पर"]], ans: 0 },
+      { en: ["If a classmate drops their books, you should…", ["Laugh", "Help pick them up", "Walk away"]], hi: ["यदि सहपाठी की किताबें गिर जाएँ, तो आपको क्या करना चाहिए?", ["हँसना चाहिए", "उठाने में मदद करनी चाहिए", "चले जाना चाहिए"]], ans: 1 },
+      { en: ["We should cover our mouth when we…", ["Sneeze or cough", "Read", "Walk"]], hi: ["हमें कब अपना मुँह ढकना चाहिए?", ["छींकते या खाँसते समय", "पढ़ते समय", "चलते समय"]], ans: 0 },
+      { en: ["Which habit keeps our eyes healthy?", ["Reading in good light", "Sitting very close to TV", "Rubbing dirty hands"]], hi: ["कौन-सी आदत हमारी आँखों को स्वस्थ रखती है?", ["अच्छी रोशनी में पढ़ना", "टीवी के बहुत पास बैठना", "गंदे हाथ आँखों पर लगाना"]], ans: 0 },
+      { en: ["Trimming nails regularly keeps away…", ["Germs", "Friends", "Books"]], hi: ["नियमित रूप से नाखून काटने से क्या दूर रहते हैं?", ["कीटाणु (Germs)", "दोस्त", "किताबें"]], ans: 0 },
+      { en: ["Switch off lights and fans when…", ["Leaving the room", "Entering the room", "Studying"]], hi: ["लाइट और पंखा कब बंद कर देना चाहिए?", ["कमरे से बाहर जाते समय", "कमरे में आते समय", "पढ़ाई करते समय"]], ans: 0 },
+      { en: ["Always speak ____ to elders and teachers.", ["Politely", "Rudely", "Loudly"]], hi: ["बड़ों और शिक्षकों से हमेशा ____ बात करें।", ["विनम्रता से", "रूखेपन से", "चिल्लाकर"]], ans: 0 },
+      { en: ["Which is a good morning habit?", ["Greeting elders", "Shouting", "Skipping breakfast"]], hi: ["सुबह की अच्छी आदत कौन-सी है?", ["बड़ों को प्रणाम करना", "चिल्लाना", "नाश्ता छोड़ना"]], ans: 0 }
+    ],
+    3: [
+      { en: ["Which dustbin colour is generally used for wet/biodegradable waste?", ["Green", "Blue", "Red"]], hi: ["गीले/जैविक कचरे के लिए सामान्यतः किस रंग के कूड़ेदान का उपयोग होता है?", ["हरा", "नीला", "लाल"]], ans: 0 },
+      { en: ["Which dustbin colour is used for dry recyclable waste?", ["Green", "Blue", "Yellow"]], hi: ["सूखे पुनर्चक्रण योग्य कचरे के लिए किस रंग के कूड़ेदान का उपयोग होता है?", ["हरा", "नीला", "पीला"]], ans: 1 },
+      { en: ["Where should we cross a busy road?", ["Zebra crossing", "Anywhere", "Behind a bus"]], hi: ["व्यस्त सड़क कहाँ से पार करनी चाहिए?", ["ज़ेबरा क्रॉसिंग से", "कहीं से भी", "बस के पीछे से"]], ans: 0 },
+      { en: ["Why is breakfast called an important meal?", ["It gives energy for the day", "It makes us sleepy", "It wastes time"]], hi: ["सुबह का नाश्ता महत्वपूर्ण क्यों है?", ["यह पूरे दिन के लिए ऊर्जा देता है", "इससे नींद आती है", "यह समय बर्बाद करता है"]], ans: 0 },
+      { en: ["When someone is speaking, we should…", ["Listen patiently", "Interrupt them", "Look away"]], hi: ["जब कोई बात कर रहा हो, तो हमें क्या करना चाहिए?", ["धैर्य से सुनना चाहिए", "बीच में टोकना चाहिए", "मुँह फेर लेना चाहिए"]], ans: 0 },
+      { en: ["Planting more trees helps keep the air…", ["Clean and fresh", "Smoky", "Hot"]], hi: ["अधिक पेड़ लगाने से हवा कैसी रहती है?", ["स्वच्छ और ताज़ी", "धुएँदार", "गर्म"]], ans: 0 },
+      { en: ["How many glasses of water should children drink daily?", ["1 glass", "6 to 8 glasses", "None"]], hi: ["बच्चों को रोज़ाना लगभग कितने गिलास पानी पीना चाहिए?", ["1 गिलास", "6 से 8 गिलास", "बिल्कुल नहीं"]], ans: 1 },
+      { en: ["If you find a lost pencil box in class, you should…", ["Keep it secretly", "Give it to the teacher", "Throw it"]], hi: ["कक्षा में किसी का खोया पेंसिल बॉक्स मिले तो क्या करें?", ["चुपचाप रख लें", "शिक्षक को दे दें", "फेंक दें"]], ans: 1 },
+      { en: ["Outdoor games help keep our body…", ["Fit and active", "Weak", "Tired all day"]], hi: ["मैदानी खेल हमारे शरीर को कैसा रखते हैं?", ["स्वस्थ और फुर्तीला", "कमज़ोर", "दिनभर थका हुआ"]], ans: 0 },
+      { en: ["What should we wear while riding a bicycle or scooter?", ["A helmet", "Headphones", "A blindfold"]], hi: ["साइकिल या स्कूटर चलाते समय हमें क्या पहनना चाहिए?", ["हेलमेट", "हेडफ़ोन", "आँखों पर पट्टी"]], ans: 0 }
+    ],
+    4: [
+      { en: ["What are the 3 R's of caring for the environment?", ["Reduce, Reuse, Recycle", "Run, Rest, Read", "Ride, Race, Roam"]], hi: ["पर्यावरण की रक्षा के 3 R क्या हैं?", ["कम करें, पुनः उपयोग करें, पुनर्चक्रण करें", "दौड़ें, आराम करें, पढ़ें", "सवारी करें, रेस लगाएं, घूमें"]], ans: 0 },
+      { en: ["Why should we avoid single-use plastic bags?", ["They pollute soil and water", "They are too heavy", "They melt in rain"]], hi: ["हमें एक बार उपयोग होने वाली प्लास्टिक की थैलियों से क्यों बचना चाहिए?", ["वे मिट्टी और पानी को प्रदूषित करती हैं", "वे बहुत भारी होती हैं", "वे बारिश में घुल जाती हैं"]], ans: 0 },
+      { en: ["What does 'punctuality' mean?", ["Being on time", "Coming late", "Skipping work"]], hi: ["'समयनिष्ठा' (Punctuality) का क्या अर्थ है?", ["समय पर काम करना", "देर से आना", "काम टालना"]], ans: 0 },
+      { en: ["In a library, we should maintain…", ["Silence", "Loud music", "Running races"]], hi: ["पुस्तकालय (Library) में हमें क्या बनाए रखना चाहिए?", ["शांति", "तेज़ संगीत", "दौड़-भाग"]], ans: 0 },
+      { en: ["If someone is being bullied at school, what should you do?", ["Inform a teacher or parent", "Join the bully", "Ignore it completely"]], hi: ["यदि स्कूल में किसी को परेशान (Bully) किया जा रहा हो, तो क्या करें?", ["शिक्षक या माता-पिता को बताएं", "परेशान करने वाले का साथ दें", "पूरी तरह अनदेखा करें"]], ans: 0 },
+      { en: ["Balanced diet means eating…", ["Only sweets", "All nutrients in right amounts", "Only fried snacks"]], hi: ["संतुलित आहार (Balanced diet) का क्या अर्थ है?", ["केवल मिठाई खाना", "सभी पोषक तत्व सही मात्रा में लेना", "केवल तला-भुना खाना"]], ans: 1 },
+      { en: ["Standing in a queue teaches us…", ["Patience and fairness", "Anger", "Selfishness"]], hi: ["कतार (Queue) में खड़े होने से हम क्या सीखते हैं?", ["धैर्य और अनुशासन", "गुस्सा", "स्वार्थ"]], ans: 0 },
+      { en: ["What should you do before sharing someone's photo online?", ["Ask their permission", "Post immediately", "Edit it rudely"]], hi: ["किसी की फ़ोटो ऑनलाइन साझा करने से पहले क्या करना चाहिए?", ["उनकी अनुमति लेनी चाहिए", "तुरंत पोस्ट कर दें", "गलत तरीके से एडिट करें"]], ans: 0 },
+      { en: ["Helping with small chores at home shows…", ["Responsibility", "Laziness", "Carelessness"]], hi: ["घर के छोटे कामों में मदद करना क्या दर्शाता है?", ["ज़िम्मेदारी", "आलस्य", "लापरवाही"]], ans: 0 },
+      { en: ["Good posture while sitting prevents…", ["Back and neck pain", "Good sleep", "Hunger"]], hi: ["बैठते समय सही मुद्रा (Posture) किससे बचाती है?", ["पीठ और गर्दन के दर्द से", "अच्छी नींद से", "भूख से"]], ans: 0 }
+    ],
+    5: [
+      { en: ["What is 'empathy'?", ["Understanding others' feelings", "Ignoring everyone", "Always winning"]], hi: ["'सहानुभूति / समानुभूति' (Empathy) क्या है?", ["दूसरों की भावनाओं को समझना", "सबको अनदेखा करना", "हमेशा जीतना"]], ans: 0 },
+      { en: ["First aid is the ____ help given to an injured person.", ["Immediate", "Next week's", "Last"]], hi: ["प्राथमिक उपचार (First aid) घायल व्यक्ति को दी जाने वाली ____ सहायता है।", ["तत्काल", "अगले सप्ताह की", "अंतिम"]], ans: 0 },
+      { en: ["Which habit promotes good digital citizenship?", ["Being kind and respectful online", "Spreading rumours", "Sharing private passwords"]], hi: ["कौन-सी आदत अच्छे डिजिटल नागरिक होने का प्रमाण है?", ["ऑनलाइन विनम्र और सम्मानजनक रहना", "अफ़वाहें फैलाना", "निजी पासवर्ड साझा करना"]], ans: 0 },
+      { en: ["Rainwater harvesting helps us…", ["Save and recharge groundwater", "Waste rainwater", "Increase floods"]], hi: ["वर्षा जल संचयन (Rainwater harvesting) किसमें मदद करता है?", ["भूजल बचाने और बढ़ाने में", "बारिश का पानी बहाने में", "बाढ़ बढ़ाने में"]], ans: 0 },
+      { en: ["Admitting your mistake honestly builds…", ["Trust and character", "Fear", "Excuses"]], hi: ["ईमानदारी से अपनी गलती स्वीकार करना क्या बनाता है?", ["विश्वास और चरित्र", "डर", "बहाने"]], ans: 0 },
+      { en: ["Why is 8–9 hours of sleep important for students?", ["It refreshes brain and body", "It makes you forget lessons", "It reduces energy"]], hi: ["विद्यार्थियों के लिए 8–9 घंटे की नींद क्यों ज़रूरी है?", ["यह दिमाग और शरीर को तरोताज़ा रखती है", "इससे पाठ भूल जाते हैं", "इससे ऊर्जा कम होती है"]], ans: 0 },
+      { en: ["Respecting public property means…", ["Not scribbling on walls or monuments", "Breaking park benches", "Littering in trains"]], hi: ["सार्वजनिक संपत्ति का सम्मान करने का अर्थ है…", ["दीवारों या स्मारकों पर न लिखना", "पार्क की बेंच तोड़ना", "ट्रेन में कचरा फैलाना"]], ans: 0 },
+      { en: ["When working in a team, success comes from…", ["Cooperation and sharing ideas", "Arguing with teammates", "Doing nothing"]], hi: ["टीम में काम करते समय सफलता किससे मिलती है?", ["सहयोग और विचार साझा करने से", "साथियों से बहस करने से", "कुछ न करने से"]], ans: 0 },
+      { en: ["Turning off appliances at the main switch saves…", ["Standby electricity", "Water", "Paper"]], hi: ["मुख्य स्विच से उपकरण बंद करने से किसकी बचत होती है?", ["बिजली की", "पानी की", "कागज़ की"]], ans: 0 },
+      { en: ["What should you do if you see a fire emergency?", ["Stay calm, move out safely & alert adults", "Hide under a bed", "Play near it"]], hi: ["आग लगने की आपात स्थिति में क्या करना चाहिए?", ["शांत रहें, सुरक्षित बाहर निकलें और बड़ों को सूचित करें", "बिस्तर के नीचे छिप जाएँ", "पास जाकर खेलें"]], ans: 0 }
+    ]
+  },
+
+  // SUBJECT 8: AI & SMART TECH (Village-friendly Classes 1-5)
+  8: {
+    1: [
+      { en: ["Which machine can listen to your voice and answer?", ["Smart phone", "Wooden chair", "Ceiling fan"]], hi: ["कौन-सी मशीन आपकी आवाज़ सुनकर जवाब दे सकती है?", ["स्मार्ट फ़ोन", "लकड़ी की कुर्सी", "छत का पंखा"]], ans: 0 },
+      { en: ["Does a computer have a real brain like humans?", ["No, humans program it", "Yes, it eats food", "Yes, it sleeps"]], hi: ["क्या कंप्यूटर के पास इंसान जैसा असली दिमाग होता है?", ["नहीं, इंसान उसे सिखाते हैं", "हाँ, वह खाना खाता है", "हाँ, वह सोता है"]], ans: 0 },
+      { en: ["How does a smart helper learn to recognize a mango?", ["By seeing many mango pictures", "By eating mangoes", "By sleeping"]], hi: ["स्मार्ट मशीन आम को पहचानना कैसे सीखती है?", ["आम की कई तस्वीरें देखकर", "आम खाकर", "सोकर"]], ans: 0 },
+      { en: ["Which is a normal machine (not AI)?", ["Bicycle", "Voice assistant", "Face unlock phone"]], hi: ["इनमें से सामान्य मशीन (बिना AI वाली) कौन-सी है?", ["साइकिल", "वॉइस असिस्टेंट", "चेहरे से खुलने वाला फ़ोन"]], ans: 0 },
+      { en: ["When using a phone to learn, we should sit with…", ["A teacher or parent", "A stranger", "Nobody in the dark"]], hi: ["सीखने के लिए फ़ोन चलाते समय किसके साथ बैठना चाहिए?", ["शिक्षक या माता-पिता के साथ", "अजनबी के साथ", "अँधेरे में अकेले"]], ans: 0 },
+      { en: ["What can a smart camera recognize on a phone?", ["Your smiling face", "Your dreams", "Your hunger"]], hi: ["फ़ोन का स्मार्ट कैमरा क्या पहचान सकता है?", ["आपका मुस्कुराता चेहरा", "आपके सपने", "आपकी भूख"]], ans: 0 },
+      { en: ["If you press the mic button on a phone, what does it do?", ["Listens to your voice", "Cooks food", "Waters plants"]], hi: ["फ़ोन पर माइक (Mic) बटन दबाने से क्या होता है?", ["यह आपकी आवाज़ सुनता है", "खाना पकाता है", "पौधों को पानी देता है"]], ans: 0 },
+      { en: ["Can AI help us hear animal sounds and poems?", ["Yes", "No, never", "Only on Sundays"]], hi: ["क्या AI हमें जानवरों की आवाज़ और कविताएँ सुनाने में मदद कर सकता है?", ["हाँ", "नहीं, कभी नहीं", "केवल रविवार को"]], ans: 0 },
+      { en: ["Should we tell our home address to a phone app?", ["No, keep it secret", "Yes, to everyone", "Write it on walls"]], hi: ["क्या हमें किसी फ़ोन ऐप को अपने घर का पता बताना चाहिए?", ["नहीं, गुप्त रखें", "हाँ, सबको बताएं", "दीवार पर लिखें"]], ans: 0 },
+      { en: ["AI stands for Artificial…", ["Intelligence", "Ice-cream", "Island"]], hi: ["AI का मतलब Artificial ____ (कृत्रिम बुद्धिमत्ता) है।", ["Intelligence", "Ice-cream", "Island"]], ans: 0 }
+    ],
+    2: [
+      { en: ["How is a smart assistant like a baby calf learning?", ["It learns from daily practice & examples", "It already knows everything", "It never learns"]], hi: ["स्मार्ट असिस्टेंट एक छोटे बछड़े की तरह कैसे सीखता है?", ["रोज़ अभ्यास और उदाहरणों से", "उसे पहले से सब आता है", "वह कभी नहीं सीखता"]], ans: 0 },
+      { en: ["Which button lets you speak in Hindi instead of typing?", ["Microphone (Mic) button", "Power off button", "Volume down button"]], hi: ["टाइप करने के बजाय हिंदी में बोलने के लिए कौन-सा बटन दबाते हैं?", ["माइक (Microphone) बटन", "पावर ऑफ़ बटन", "आवाज़ कम करने का बटन"]], ans: 0 },
+      { en: ["Can AI translate an English word into Hindi?", ["Yes, easily", "No, never", "Only numbers"]], hi: ["क्या AI किसी अंग्रेज़ी शब्द का अर्थ हिंदी में बता सकता है?", ["हाँ, आसानी से", "नहीं, कभी नहीं", "केवल गिनती"]], ans: 0 },
+      { en: ["What happens if we show AI wrong pictures while training it?", ["AI will make mistakes", "AI becomes super smart", "Nothing happens"]], hi: ["यदि हम AI को सिखाते समय गलत तस्वीरें दिखाएं तो क्या होगा?", ["AI गलतियाँ करेगा", "AI बहुत होशियार हो जाएगा", "कुछ नहीं होगा"]], ans: 0 },
+      { en: ["Which of these uses AI?", ["YouTube suggesting cartoons you like", "A wooden bullock cart", "A hand fan"]], hi: ["इनमें से किसमें AI का उपयोग होता है?", ["पसंदीदा कार्टून दिखाने वाला YouTube", "लकड़ी की बैलगाड़ी", "हाथ का पंखा"]], ans: 0 },
+      { en: ["Should you copy homework directly from AI without reading?", ["No, use AI to understand", "Yes, always copy", "Throw your notebook"]], hi: ["क्या बिना पढ़े सीधे AI से होमवर्क उतार लेना चाहिए?", ["नहीं, समझने के लिए मदद लें", "हाँ, हमेशा नकल करें", "कॉपी फेंक दें"]], ans: 0 },
+      { en: ["How can farmers use a smart phone camera?", ["To check sick crop leaves", "To plough the field", "To cut wheat"]], hi: ["किसान स्मार्ट फ़ोन कैमरे का उपयोग कैसे कर सकते हैं?", ["बीमार फ़सल की पत्तियों की जाँच करने में", "खेत जोतने में", "गेहूँ काटने में"]], ans: 0 },
+      { en: ["Can AI make silly mistakes sometimes?", ["Yes, it is a machine", "No, it is always right", "It is human"]], hi: ["क्या AI कभी-कभी अजीब गलतियाँ कर सकता है?", ["हाँ, यह एक मशीन है", "नहीं, यह हमेशा सही होता है", "यह इंसान है"]], ans: 0 },
+      { en: ["To get a good answer from AI, our question should be…", ["Clear and simple", "Silent", "Very angry"]], hi: ["AI से सही जवाब पाने के लिए हमारा सवाल कैसा होना चाहिए?", ["साफ़ और सरल", "चुपचाप", "गुस्से में"]], ans: 0 },
+      { en: ["Who is smarter at feelings, kindness, and care?", ["Humans", "Machines", "Calculators"]], hi: ["भावनाओं, दया और देखभाल में कौन ज़्यादा समझदार है?", ["इंसान", "मशीनें", "कैलकुलेटर"]], ans: 0 }
+    ],
+    3: [
+      { en: ["What do we call the examples used to train an AI?", ["Data", "Water", "Chalk"]], hi: ["AI को सिखाने के लिए उपयोग किए जाने वाले उदाहरणों को क्या कहते हैं?", ["डेटा (Data)", "पानी", "चॉक"]], ans: 0 },
+      { en: ["How can AI help you learn a hard Science topic?", ["By explaining it as a simple story", "By writing your exam for you", "By hiding your book"]], hi: ["कठिन विज्ञान पाठ सीखने में AI आपकी मदद कैसे कर सकता है?", ["सरल कहानी के रूप में समझाकर", "आपकी परीक्षा लिखकर", "किताब छिपाकर"]], ans: 0 },
+      { en: ["Which feature unlocks a phone by looking at the owner?", ["Face Recognition", "Flashlight", "Alarm clock"]], hi: ["मालिक का चेहरा देखकर फ़ोन खोलने वाली तकनीक क्या है?", ["फ़ेस रिकग्निशन (चेहरा पहचान)", "टॉर्च", "अलार्म घड़ी"]], ans: 0 },
+      { en: ["If AI says 'Tiger is our national bird', what should you do?", ["Check your textbook & correct it", "Believe it blindly", "Tear your book"]], hi: ["यदि AI कहे 'बाघ हमारा राष्ट्रीय पक्षी है', तो आप क्या करेंगे?", ["अपनी किताब से जाँचकर सुधार करेंगे", "आँख बंद करके मान लेंगे", "किताब फाड़ देंगे"]], ans: 0 },
+      { en: ["What is a 'Prompt' when talking to AI?", ["The question or instruction we give AI", "A computer wire", "A battery"]], hi: ["AI से बात करते समय 'प्रॉम्प्ट' (Prompt) किसे कहते हैं?", ["AI को दिया गया सवाल या निर्देश", "कंप्यूटर का तार", "बैटरी"]], ans: 0 },
+      { en: ["How does voice search help village elders?", ["They can ask weather/mandi rates by speaking", "It repairs tractors", "It brings rain"]], hi: ["वॉइस सर्च गाँव के बड़ों की मदद कैसे करता है?", ["वे बोलकर मौसम या मंडी भाव पूछ सकते हैं", "यह ट्रैक्टर ठीक करता है", "यह बारिश लाता है"]], ans: 0 },
+      { en: ["Which information must NEVER be shared with AI?", ["Your phone number & password", "A maths question", "A poem topic"]], hi: ["कौन-सी जानकारी AI के साथ कभी साझा नहीं करनी चाहिए?", ["आपका फ़ोन नंबर और पासवर्ड", "गणित का सवाल", "कविता का विषय"]], ans: 0 },
+      { en: ["AI finds ____ in thousands of pictures to recognize objects.", ["Patterns", "Stones", "Seeds"]], hi: ["वस्तुओं को पहचानने के लिए AI हज़ारों तस्वीरों में ____ ढूँढता है।", ["पैटर्न (समानताएँ)", "पत्थर", "बीज"]], ans: 0 },
+      { en: ["Which is a smart way to use AI before a class test?", ["Ask AI to take a 5-question practice quiz", "Play games all night", "Skip revision"]], hi: ["कक्षा टेस्ट से पहले AI का समझदारी भरा उपयोग क्या है?", ["AI से अभ्यास के लिए 5 सवाल पूछना", "रात भर गेम खेलना", "रिवीज़न छोड़ देना"]], ans: 0 },
+      { en: ["Can AI draw a picture from your story description?", ["Yes, using image AI tools", "No, computers hate drawing", "Only on paper"]], hi: ["क्या AI आपकी कहानी के वर्णन से चित्र बना सकता है?", ["हाँ, इमेज AI टूल से", "नहीं, कंप्यूटर चित्र नहीं बनाते", "केवल कागज़ पर"]], ans: 0 }
+    ],
+    4: [
+      { en: ["Why does AI need lots of training data?", ["To recognize patterns accurately", "To fill up hard disk space", "To make noise"]], hi: ["AI को बहुत सारे ट्रेनिंग डेटा की ज़रूरत क्यों होती है?", ["सही पैटर्न पहचानने के लिए", "मेमोरी भरने के लिए", "शोर मचाने के लिए"]], ans: 0 },
+      { en: ["Which prompt is better for learning Maths?", ["'Give me a hint to solve 24 × 5'", "'Just give me all answers fast'", "'Do my homework'"]], hi: ["गणित सीखने के लिए कौन-सा प्रॉम्प्ट बेहतर है?", ["'24 × 5 हल करने का एक संकेत (Hint) दें'", "'जल्दी से सारे उत्तर दे दो'", "'मेरा होमवर्क कर दो'"]], ans: 0 },
+      { en: ["When AI makes up false information confidently, it is called…", ["A mistake / hallucination", "Sleeping", "Charging"]], hi: ["जब AI पूरे आत्मविश्वास से गलत जानकारी बना देता है, तो उसे क्या कहते हैं?", ["गलती / भ्रम (Hallucination)", "सोना", "चार्जिंग"]], ans: 0 },
+      { en: ["How can AI help improve your English speaking?", ["By practicing short conversations & pronunciation", "By staying silent", "By deleting apps"]], hi: ["AI आपकी अंग्रेज़ी बोलने की क्षमता कैसे सुधार सकता है?", ["छोटी बातचीत और उच्चारण का अभ्यास कराकर", "चुप रहकर", "ऐप हटाकर"]], ans: 0 },
+      { en: ["Which app feature uses AI to read printed text aloud?", ["Text-to-Speech / Screen Reader", "Calculator", "Stopwatch"]], hi: ["लिखे हुए पाठ को ज़ोर से पढ़कर सुनाने वाली AI सुविधा कौन-सी है?", ["टेक्स्ट-टू-स्पीच (Text-to-Speech)", "कैलकुलेटर", "स्टॉपवॉच"]], ans: 0 },
+      { en: ["What is the role of a teacher when students use AI?", ["Guiding students & checking truth", "Replacing books completely", "Sleeping in class"]], hi: ["जब छात्र AI का उपयोग करते हैं तो शिक्षक की क्या भूमिका होती है?", ["मार्गदर्शन करना और सत्यता जाँचना", "किताबें पूरी तरह हटाना", "कक्षा में सोना"]], ans: 0 },
+      { en: ["Can AI predict weather changes for farmers?", ["Yes, by analyzing satellite & weather data", "No, never", "By guessing randomly"]], hi: ["क्या AI किसानों के लिए मौसम के बदलाव का अनुमान लगा सकता है?", ["हाँ, उपग्रह और मौसम डेटा का विश्लेषण करके", "नहीं, कभी नहीं", "बिना सोचे तुक्का लगाकर"]], ans: 0 },
+      { en: ["If an AI gives a hard answer, what should you ask?", ["'Explain this in simpler words for Class 4'", "'Close the phone'", "'Turn off internet'"]], hi: ["यदि AI कठिन उत्तर दे, तो आपको क्या पूछना चाहिए?", ["'इसे कक्षा 4 के लिए आसान शब्दों में समझाएं'", "'फ़ोन बंद कर दें'", "'इंटरनेट बंद कर दें'"]], ans: 0 },
+      { en: ["Which is an example of Computer Vision (AI seeing)?", ["Scanning a QR code or plant leaf", "Playing a drum", "Riding a cycle"]], hi: ["कंप्यूटर विज़न (AI द्वारा देखने) का उदाहरण कौन-सा है?", ["QR कोड या पौधे की पत्ती स्कैन करना", "ढोल बजाना", "साइकिल चलाना"]], ans: 0 },
+      { en: ["Good digital safety means keeping your ____ private.", ["Personal details & OTP", "Favourite fruit", "Favourite colour"]], hi: ["अच्छी डिजिटल सुरक्षा का अर्थ है अपना ____ निजी रखना।", ["व्यक्तिगत विवरण और OTP", "पसंदीदा फल", "पसंदीदा रंग"]], ans: 0 }
+    ],
+    5: [
+      { en: ["What is the difference between a regular program and AI?", ["AI learns from data; regular code follows fixed rules", "Regular code has feelings", "They are identical"]], hi: ["सामान्य प्रोग्राम और AI में क्या अंतर है?", ["AI डेटा से सीखता है; सामान्य प्रोग्राम तय नियमों पर चलता है", "सामान्य प्रोग्राम में भावनाएँ होती हैं", "दोनों एक ही हैं"]], ans: 0 },
+      { en: ["Which branch of AI helps computers understand human languages like Hindi?", ["Natural Language Processing (NLP)", "Mechanical Engineering", "Photosynthesis"]], hi: ["AI की कौन-सी शाखा कंप्यूटर को हिंदी जैसी मानवीय भाषाएँ समझने में मदद करती है?", ["नेचुरल लैंग्वेज प्रोसेसिंग (NLP)", "मैकेनिकल इंजीनियरिंग", "प्रकाश संश्लेषण"]], ans: 0 },
+      { en: ["Why must students verify AI answers with NCERT/school textbooks?", ["Because AI can generate inaccurate facts", "Because textbooks are outdated", "Because AI is always 100% right"]], hi: ["छात्रों को AI के उत्तरों की जाँच स्कूल की किताबों से क्यों करनी चाहिए?", ["क्योंकि AI गलत तथ्य भी दे सकता है", "क्योंकि किताबें बेकार हैं", "क्योंकि AI हमेशा 100% सही होता है"]], ans: 0 },
+      { en: ["What makes a 'good prompt' for studying?", ["Clear topic, class level, and specific goal", "One single unclear word", "Typing random letters"]], hi: ["पढ़ाई के लिए एक 'अच्छा प्रॉम्प्ट' कैसे बनता है?", ["स्पष्ट विषय, कक्षा का स्तर और सटीक उद्देश्य बताकर", "एक अस्पष्ट शब्द लिखकर", "कुछ भी टाइप करके"]], ans: 0 },
+      { en: ["How can AI support rural healthcare?", ["Helping doctors spot diseases early in scans", "Replacing clean water", "Growing vegetables"]], hi: ["AI ग्रामीण स्वास्थ्य सेवा में कैसे मदद कर सकता है?", ["जाँच रिपोर्ट में बीमारियों को जल्दी पहचानने में डॉक्टरों की मदद करके", "साफ़ पानी की जगह लेकर", "सब्ज़ियाँ उगाकर"]], ans: 0 },
+      { en: ["What is 'AI Bias'?", ["Unfair mistakes caused by unbalanced training data", "A fast computer chip", "A type of battery"]], hi: ["'AI पूर्वाग्रह' (AI Bias) क्या है?", ["असंतुलित ट्रेनिंग डेटा के कारण होने वाली पक्षपाती गलतियाँ", "तेज़ कंप्यूटर चिप", "एक प्रकार की बैटरी"]], ans: 0 },
+      { en: ["Which use of AI is honest and ethical for students?", ["Brainstorming science project ideas & practicing quizzes", "Cheating during an online test", "Copying an essay word-for-word"]], hi: ["छात्रों के लिए AI का कौन-सा उपयोग ईमानदार और नैतिक है?", ["विज्ञान प्रोजेक्ट के विचार सोचना और क्विज़ अभ्यास करना", "ऑनलाइन परीक्षा में नकल करना", "निबंध हूबहू कॉपी करना"]], ans: 0 },
+      { en: ["What is 'Machine Learning'?", ["Teaching computers to improve from experience/data", "Repairing broken machines", "Charging a laptop"]], hi: ["'मशीन लर्निंग' (Machine Learning) क्या है?", ["कंप्यूटर को अनुभव और डेटा से सुधार करना सिखाना", "टूटी मशीनें सुधारना", "लैपटॉप चार्ज करना"]], ans: 0 },
+      { en: ["If you share a photo of someone online without asking, it violates…", ["Their privacy & respect", "Gravity", "Mathematics"]], hi: ["बिना पूछे किसी की फ़ोटो ऑनलाइन साझा करना किसका उल्लंघन है?", ["उनकी निजता (Privacy) और सम्मान का", "गुरुत्वाकर्षण का", "गणित का"]], ans: 0 },
+      { en: ["What is the best mindset toward AI for young learners?", ["Stay curious, verify facts, and keep thinking yourself", "Let AI do all your thinking", "Fear all technology"]], hi: ["युवा विद्यार्थियों के लिए AI के प्रति सबसे अच्छी सोच क्या है?", ["जिज्ञासु रहें, तथ्य जाँचें और खुद सोचना जारी रखें", "सारा सोचना AI पर छोड़ दें", "तकनीक से डरें"]], ans: 0 }
+    ]
+  }
+};
+
+let lang = "en";
+let mission = 0;
+let grade = 3;
+let round = [];
+let pos = 0;
+let stars = 0;
+let locked = false;
+let orbitFrameId = null;
+let orbitAngle = 0;
+
+function startStarshipOrbit() {
+  const container = $("starshipCelebration");
+  const orbiter = $("starshipOrbiter");
+  container.classList.add("active");
+  if (orbitFrameId) cancelAnimationFrame(orbitFrameId);
+
+  let lastTime = performance.now();
+  function animateOrbit(now) {
+    const dt = (now - lastTime) / 1000;
+    lastTime = now;
+    orbitAngle += dt * 1.15; // angular speed in rad/s
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    // Wide 3D tilted circular/elliptical orbit spanning across the webpage
+    const radiusX = Math.max(140, vw * 0.38);
+    const radiusY = Math.max(110, vh * 0.34);
+
+    const x = Math.cos(orbitAngle) * radiusX;
+    // Tilted 3D orbital plane combines vertical circular sweep + depth projection
+    const y = Math.sin(orbitAngle) * radiusY * 0.78 - Math.cos(orbitAngle * 2) * 26;
+    const depth = Math.sin(orbitAngle); // -1 (far/back) to +1 (near/front)
+
+    const scale = 0.68 + (depth + 1) * 0.34; // scales from 0.68x in back to 1.36x in front
+    const tiltZ = Math.cos(orbitAngle) * 14;  // gentle banking angle along curve
+    const tiltY = Math.sin(orbitAngle) * 22;  // 3D yaw perspective turn
+
+    // Pass behind the quiz card on the far side of the orbit and in front on the near side
+    container.style.zIndex = depth >= 0 ? "50" : "5";
+    orbiter.style.opacity = (0.78 + (depth + 1) * 0.11).toFixed(2);
+    orbiter.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotateY(${tiltY.toFixed(1)}deg) rotateZ(${tiltZ.toFixed(1)}deg)`;
+
+    orbitFrameId = requestAnimationFrame(animateOrbit);
+  }
+  orbitFrameId = requestAnimationFrame(animateOrbit);
+}
+
+function stopStarshipOrbit() {
+  if (orbitFrameId) {
+    cancelAnimationFrame(orbitFrameId);
+    orbitFrameId = null;
+  }
+  const container = $("starshipCelebration");
+  container.classList.remove("active");
+}
+
+const $ = id => document.getElementById(id);
+const tr = key => uiText[lang][key];
+
+
+const STORAGE_KEY_API = "chhotu_gemini_api_key";
+const STORAGE_KEY_MODE = "chhotu_question_mode";
+const STORAGE_KEY_PROXY = "chhotu_proxy_url";
+const DEFAULT_PROXY_URL = "/.netlify/functions/generate-quiz";
+
+let questionMode = localStorage.getItem(STORAGE_KEY_MODE) || "hybrid";
+let geminiApiKey = localStorage.getItem(STORAGE_KEY_API) || "";
+let proxyUrl = localStorage.getItem(STORAGE_KEY_PROXY) || DEFAULT_PROXY_URL;
+let currentSourceType = "smart"; // "live" | "smart" | "offline"
+let isFetchingAI = false;
+
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function shuffleChoices(enQuestion, enOpts, hiQuestion, hiOpts, correctIdx) {
+  const order = [0, 1, 2];
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return {
+    en: [enQuestion, order.map(k => enOpts[k])],
+    hi: [hiQuestion, order.map(k => hiOpts[k])],
+    ans: order.indexOf(correctIdx)
+  };
+}
+
+// Procedural infinite question generator for Maths (0) and Brain Teasers (6)
+function generateProceduralRound(missionId, classLevel) {
+  const list = [];
+  if (missionId === 0) {
+    for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+      if (classLevel === 1) {
+        const isAdd = i % 2 === 0;
+        const a = randInt(2, 9);
+        const b = isAdd ? randInt(1, 9) : randInt(1, a);
+        const ans = isAdd ? a + b : a - b;
+        const op = isAdd ? "+" : "-";
+        const d1 = ans + randInt(1, 3);
+        const d2 = Math.max(0, ans - randInt(1, 2)) === ans ? ans + 4 : Math.max(0, ans - randInt(1, 2));
+        list.push(shuffleChoices(`${a} ${op} ${b} = ?`, [String(ans), String(d1), String(d2)], `${a} ${op} ${b} = ?`, [String(ans), String(d1), String(d2)], 0));
+      } else if (classLevel === 2) {
+        const type = i % 3;
+        if (type === 0) {
+          const a = randInt(11, 35), b = randInt(4, 19), ans = a + b;
+          list.push(shuffleChoices(`${a} + ${b} = ?`, [String(ans), String(ans + 10), String(ans - 2)], `${a} + ${b} = ?`, [String(ans), String(ans + 10), String(ans - 2)], 0));
+        } else if (type === 1) {
+          const a = randInt(2, 5), b = randInt(2, 6), ans = a * b;
+          list.push(shuffleChoices(`${a} × ${b} = ?`, [String(ans), String(ans + a), String(Math.max(2, ans - 2))], `${a} × ${b} = ?`, [String(ans), String(ans + a), String(Math.max(2, ans - 2))], 0));
+        } else {
+          const tens = randInt(2, 9), num = tens * 10;
+          list.push(shuffleChoices(`How many tens are in ${num}?`, [String(tens), String(num), "10"], `${num} में कितने दहाई (Tens) होते हैं?`, [String(tens), String(num), "10"], 0));
+        }
+      } else if (classLevel === 3) {
+        const type = i % 3;
+        if (type === 0) {
+          const a = randInt(4, 9), b = randInt(4, 9), ans = a * b;
+          list.push(shuffleChoices(`${a} × ${b} = ?`, [String(ans), String(ans + 4), String(ans - 4)], `${a} × ${b} = ?`, [String(ans), String(ans + 4), String(ans - 4)], 0));
+        } else if (type === 1) {
+          const div = randInt(3, 8), ans = randInt(3, 9), num = div * ans;
+          list.push(shuffleChoices(`${num} ÷ ${div} = ?`, [String(ans), String(ans + 1), String(ans + 2)], `${num} ÷ ${div} = ?`, [String(ans), String(ans + 1), String(ans + 2)], 0));
+        } else {
+          const a = randInt(35, 75), b = randInt(15, 45), ans = a + b;
+          list.push(shuffleChoices(`${a} + ${b} = ?`, [String(ans), String(ans + 10), String(ans - 10)], `${a} + ${b} = ?`, [String(ans), String(ans + 10), String(ans - 10)], 0));
+        }
+      } else if (classLevel === 4) {
+        const type = i % 3;
+        if (type === 0) {
+          const side = randInt(4, 15), perim = side * 4;
+          list.push(shuffleChoices(`Perimeter of a square of side ${side} cm?`, [`${perim} cm`, `${side * 2} cm`, `${side * side} cm`], `${side} सेमी भुजा वाले वर्ग का परिमाप क्या है?`, [`${perim} सेमी`, `${side * 2} सेमी`, `${side * side} सेमी`], 0));
+        } else if (type === 1) {
+          const a = randInt(12, 25), b = randInt(4, 9), ans = a * b;
+          list.push(shuffleChoices(`${a} × ${b} = ?`, [String(ans), String(ans + 12), String(ans - 10)], `${a} × ${b} = ?`, [String(ans), String(ans + 12), String(ans - 10)], 0));
+        } else {
+          const kg = randInt(2, 9), g = kg * 1000;
+          list.push(shuffleChoices(`${kg} kilograms = ____ grams`, [String(g), String(kg * 100), String(kg * 10)], `${kg} किलोग्राम = ____ ग्राम`, [String(g), String(kg * 100), String(kg * 10)], 0));
+        }
+      } else {
+        const type = i % 3;
+        if (type === 0) {
+          const l = randInt(6, 14), w = randInt(4, 9), area = l * w;
+          list.push(shuffleChoices(`Area of rectangle ${l} cm × ${w} cm?`, [`${area} sq cm`, `${2 * (l + w)} sq cm`, `${l + w} sq cm`], `${l} सेमी × ${w} सेमी आयत का क्षेत्रफल?`, [`${area} वर्ग सेमी`, `${2 * (l + w)} वर्ग सेमी`, `${l + w} वर्ग सेमी`], 0));
+        } else if (type === 1) {
+          const pct = [10, 20, 25, 50][i % 4];
+          const base = randInt(2, 8) * 100;
+          const ans = (pct * base) / 100;
+          list.push(shuffleChoices(`What is ${pct}% of ${base}?`, [String(ans), String(ans * 2), String(Math.max(5, ans - 10))], `${base} का ${pct}% कितना होता है?`, [String(ans), String(ans * 2), String(Math.max(5, ans - 10))], 0));
+        } else {
+          const a = randInt(12, 18), ans = a * a;
+          list.push(shuffleChoices(`${a} × ${a} = ?`, [String(ans), String(ans + a), String(ans - a)], `${a} × ${a} = ?`, [String(ans), String(ans + a), String(ans - a)], 0));
+        }
+      }
+    }
+    return list;
+  }
+
+  if (missionId === 6) {
+    // Dynamic number series & pattern teasers
+    for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+      const step = classLevel === 1 ? randInt(1, 2) : randInt(2, classLevel * 3);
+      const start = randInt(1, 12);
+      const s1 = start, s2 = start + step, s3 = start + step * 2, s4 = start + step * 3;
+      const ans = start + step * 4;
+      list.push(shuffleChoices(
+        `What comes next: ${s1}, ${s2}, ${s3}, ${s4}, __?`,
+        [String(ans), String(ans + step), String(ans - 1)],
+        `आगे क्या आएगा: ${s1}, ${s2}, ${s3}, ${s4}, __?`,
+        [String(ans), String(ans + step), String(ans - 1)],
+        0
+      ));
+    }
+    return list;
+  }
+  return null;
+}
+
+function validateAndNormalizeQuestions(parsed) {
+  if (
+    Array.isArray(parsed) &&
+    parsed.length >= 10 &&
+    parsed.slice(0, 10).every(
+      q =>
+        Array.isArray(q.en) &&
+        q.en.length === 2 &&
+        Array.isArray(q.en[1]) &&
+        q.en[1].length === 3 &&
+        Array.isArray(q.hi) &&
+        q.hi.length === 2 &&
+        Array.isArray(q.hi[1]) &&
+        q.hi[1].length === 3 &&
+        [0, 1, 2].includes(Number(q.ans))
+    )
+  ) {
+    return parsed.slice(0, 10).map(q =>
+      shuffleChoices(String(q.en[0]), q.en[1].map(String), String(q.hi[0]), q.hi[1].map(String), Number(q.ans))
+    );
+  }
+  return null;
+}
+
+// Fetch 10 fresh bilingual questions safely via Serverless Proxy (hides API key from public users)
+async function fetchProxyQuestions(missionId, classLevel) {
+  const targetUrl = (proxyUrl || DEFAULT_PROXY_URL).trim();
+  if (!targetUrl) throw new Error("No proxy URL configured");
+  // Skip relative Netlify function path if opened directly via local file:// protocol
+  if (window.location.protocol === "file:" && targetUrl.startsWith("/")) {
+    throw new Error("Local file mode");
+  }
+
+  const missionEn = uiText.en.missions[missionId];
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 14000);
+  const res = await fetch(targetUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    signal: controller.signal,
+    body: JSON.stringify({
+      classLevel: classLevel,
+      missionId: missionId,
+      subject: missionEn
+    })
+  });
+  clearTimeout(timeoutId);
+  if (!res.ok) throw new Error(`Proxy HTTP ${res.status}`);
+  const data = await res.json();
+  const normalized = validateAndNormalizeQuestions(data.questions || data);
+  if (!normalized) throw new Error("Invalid proxy payload");
+  return normalized;
+}
+
+// Fetch 10 fresh bilingual questions from Google Gemini API
+async function fetchGeminiQuestions(missionId, classLevel) {
+  const missionEn = uiText.en.missions[missionId];
+  const prompt = `You are a joyful primary school teacher in an Indian village school.
+Generate exactly 10 unique, age-appropriate multiple-choice quiz questions for Class ${classLevel} students on the subject "${missionEn}".
+Use simple, relatable Indian and rural-friendly examples.
+Every question MUST have both English ("en") and natural, child-friendly Hindi ("hi") versions, each with 3 short answer options, and "ans" as the 0-based index (0, 1, or 2) of the correct option.
+Return ONLY a valid JSON array of 10 objects with this exact structure:
+[{"en":["Question in English",["Option A","Option B","Option C"]],"hi":["हिंदी में प्रश्न",["विकल्प क","विकल्प ख","विकल्प ग"]],"ans":0}]`;
+
+  const modelsToTry = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+  let lastError = null;
+
+  for (const modelName of modelsToTry) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 14000);
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(geminiApiKey)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0.9,
+              responseMimeType: "application/json"
+            }
+          })
+        }
+      );
+      clearTimeout(timeoutId);
+      if (!res.ok) {
+        lastError = new Error(`HTTP ${res.status}`);
+        continue;
+      }
+      const data = await res.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+      const parsed = JSON.parse(cleaned);
+      if (
+        Array.isArray(parsed) &&
+        parsed.length >= 10 &&
+        parsed.slice(0, 10).every(
+          q =>
+            Array.isArray(q.en) &&
+            q.en.length === 2 &&
+            Array.isArray(q.en[1]) &&
+            q.en[1].length === 3 &&
+            Array.isArray(q.hi) &&
+            q.hi.length === 2 &&
+            Array.isArray(q.hi[1]) &&
+            q.hi[1].length === 3 &&
+            [0, 1, 2].includes(Number(q.ans))
+        )
+      ) {
+        return parsed.slice(0, 10).map(q =>
+          shuffleChoices(String(q.en[0]), q.en[1].map(String), String(q.hi[0]), q.hi[1].map(String), Number(q.ans))
+        );
+      }
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw lastError || new Error("Failed to generate AI questions");
+}
+
+function setupDropdowns() {
+  const currentGrade = $("grade").value || String(grade);
+  $("grade").innerHTML = tr("classes")
+    .map((label, idx) => `<option value="${idx + 1}">${label}</option>`)
+    .join("");
+  $("grade").value = currentGrade;
+
+  const currentMission = $("subject").value || String(mission);
+  $("subject").innerHTML = tr("missions")
+    .map((label, idx) => `<option value="${idx}">${label}</option>`)
+    .join("");
+  $("subject").value = currentMission;
+}
+
+function buildFallbackRound(missionId, classLevel, allowProcedural) {
+  if (allowProcedural) {
+    const proc = generateProceduralRound(missionId, classLevel);
+    if (proc) {
+      currentSourceType = "smart";
+      return proc;
+    }
+  }
+  currentSourceType = allowProcedural ? "smart" : "offline";
+  const sourceList = questionBank[missionId][classLevel];
+  // Shuffle question order & option order so every replay feels fresh even offline
+  const cloned = sourceList.map(item =>
+    shuffleChoices(item.en[0], item.en[1], item.hi[0], item.hi[1], item.ans)
+  );
+  if (allowProcedural) {
+    for (let i = cloned.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+    }
+  }
+  return cloned;
+}
+
+async function startNewRound() {
+  grade = Number($("grade").value) || 3;
+  mission = Number($("subject").value) || 0;
+  pos = 0;
+  stars = 0;
+  locked = false;
+  stopStarshipOrbit();
+  $("message").classList.remove("celebrate-msg");
+
+  const hasPersonalKey = geminiApiKey.trim().length > 10;
+  const hasProxy = (proxyUrl || "").trim().length > 0 && !(window.location.protocol === "file:" && proxyUrl.trim().startsWith("/"));
+
+  if (questionMode === "hybrid" && (hasPersonalKey || hasProxy)) {
+    isFetchingAI = true;
+    $("question").textContent = tr("loadingMsg");
+    $("question").classList.add("loading-pulse");
+    $("answers").innerHTML = "";
+    $("message").textContent = tr("loadingMsg");
+    $("next").disabled = true;
+    try {
+      if (hasPersonalKey) {
+        round = await fetchGeminiQuestions(mission, grade);
+      } else {
+        round = await fetchProxyQuestions(mission, grade);
+      }
+      currentSourceType = "live";
+    } catch (e) {
+      round = buildFallbackRound(mission, grade, true);
+    } finally {
+      isFetchingAI = false;
+      $("question").classList.remove("loading-pulse");
+    }
+    render();
+    return;
+  }
+
+  round = buildFallbackRound(mission, grade, questionMode !== "offline");
+  render();
+}
+
+function updateStaticLabels() {
+  document.documentElement.lang = lang;
+  document.title = tr("pageTitle");
+  $("appTitle").textContent = tr("appTitle");
+  $("aiSettingsBtn").textContent = tr("aiBtn");
+  $("newSetBtn").textContent = tr("newSetBtn");
+  $("lang").setAttribute("aria-label", tr("langLabel"));
+  $("welcome").textContent = tr("welcome");
+  $("tagline").textContent = tr("tagline");
+  $("classTxt").textContent = tr("classTxt");
+  $("subjectTxt").textContent = tr("subjectTxt");
+  $("promptLabel").textContent = tr("prompt");
+  $("foot").textContent = tr("foot");
+  $("scorePill").textContent = tr("scorePill").replace("{score}", stars);
+  const srcKey = currentSourceType === "live" ? "srcLive" : currentSourceType === "smart" ? "srcSmart" : "srcOffline";
+  $("sourcePill").textContent = tr(srcKey);
+
+  // Modal localized text
+  $("aiModalTitle").textContent = tr("aiModalTitle");
+  $("aiModalDesc").textContent = tr("aiModalDesc");
+  $("aiModeLabel").textContent = tr("aiModeLabel");
+  $("aiModeSelect").options[0].textContent = tr("aiModeHybrid");
+  $("aiModeSelect").options[1].textContent = tr("aiModeDynamic");
+  $("aiModeSelect").options[2].textContent = tr("aiModeOffline");
+  $("proxyUrlLabel").textContent = tr("proxyUrlLabel");
+  $("proxyUrlInput").placeholder = tr("proxyUrlPlaceholder");
+  $("proxyUrlHint").textContent = tr("proxyUrlHint");
+  $("apiKeyLabel").textContent = tr("apiKeyLabel");
+  $("apiKeyInput").placeholder = tr("apiKeyPlaceholder");
+  $("apiKeyHint").textContent = tr("apiKeyHint");
+  $("saveModalBtn").textContent = tr("saveBtn");
+  $("closeModalBtn").textContent = tr("closeBtn");
+}
+
+function render() {
+  updateStaticLabels();
+
+  if (pos >= TOTAL_QUESTIONS) {
+    const isPerfect = stars === TOTAL_QUESTIONS;
+    $("stepPill").textContent = tr("completedPill");
+    $("answers").innerHTML = "";
+    $("next").textContent = tr("again");
+    $("next").disabled = false;
+
+    if (isPerfect) {
+      $("buddy").textContent = "🧑‍🚀";
+      $("question").textContent = tr("perfectTitle");
+      $("message").textContent = tr("perfectMsg");
+      $("message").classList.add("celebrate-msg");
+      startStarshipOrbit();
+    } else {
+      $("buddy").textContent = "🌟";
+      $("question").textContent = tr("finishTitle");
+      $("message").textContent = tr("goodMsg").replace("{score}", stars);
+      $("message").classList.remove("celebrate-msg");
+      stopStarshipOrbit();
+    }
+    return;
+  }
+
+  stopStarshipOrbit();
+  $("message").classList.remove("celebrate-msg");
+  $("stepPill").textContent = tr("stepPill").replace("{current}", pos + 1);
+  $("buddy").textContent = ["👽", "🐸", "🦊", "🐼", "🐯", "🐨", "🦁", "🐵", "🦄", "🦉"][pos % 10];
+
+  const currentQ = round[pos];
+  const localized = currentQ[lang];
+  $("question").textContent = localized[0];
+  $("answers").innerHTML = localized[1]
+    .map((opt, idx) => `<button type="button" class="answer" data-i="${idx}">${opt}</button>`)
+    .join("");
+
+  if (locked) {
+    // Re-apply answered state cleanly when switching language mid-question
+    const buttons = document.querySelectorAll(".answer");
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === currentQ.ans) btn.classList.add("good");
+      else if (idx === currentQ.picked) btn.classList.add("bad");
+    });
+    $("message").textContent = currentQ.picked === currentQ.ans ? tr("correct") : tr("wrong");
+    $("next").textContent = pos === TOTAL_QUESTIONS - 1 ? tr("finishBtn") : tr("next");
+    $("next").disabled = false;
+  } else {
+    $("message").textContent = tr("hint");
+    $("next").textContent = pos === TOTAL_QUESTIONS - 1 ? tr("finishBtn") : tr("next");
+    $("next").disabled = true;
+    document.querySelectorAll(".answer").forEach(btn => {
+      btn.onclick = () => handleAnswer(Number(btn.dataset.i));
+    });
+  }
+}
+
+function handleAnswer(selectedIndex) {
+  if (locked) return;
+  locked = true;
+  const currentQ = round[pos];
+  currentQ.picked = selectedIndex;
+  const isCorrect = selectedIndex === currentQ.ans;
+  if (isCorrect) stars++;
+
+  document.querySelectorAll(".answer").forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === currentQ.ans) btn.classList.add("good");
+    else if (idx === selectedIndex) btn.classList.add("bad");
+  });
+
+  $("scorePill").textContent = tr("scorePill").replace("{score}", stars);
+  $("message").textContent = isCorrect ? tr("correct") : tr("wrong");
+  $("next").textContent = pos === TOTAL_QUESTIONS - 1 ? tr("finishBtn") : tr("next");
+  $("next").disabled = false;
+}
+
+$("next").onclick = () => {
+  if (pos >= TOTAL_QUESTIONS) {
+    startNewRound();
+    return;
+  }
+  if (!locked) return;
+  pos++;
+  locked = false;
+  render();
+};
+
+$("lang").onchange = e => {
+  lang = e.target.value;
+  setupDropdowns();
+  render();
+};
+
+$("grade").onchange = startNewRound;
+$("subject").onchange = startNewRound;
+$("newSetBtn").onclick = startNewRound;
+
+$("aiSettingsBtn").onclick = () => {
+  $("aiModeSelect").value = questionMode;
+  $("proxyUrlInput").value = proxyUrl;
+  $("apiKeyInput").value = geminiApiKey;
+  $("aiModal").classList.add("open");
+};
+$("closeModalBtn").onclick = () => $("aiModal").classList.remove("open");
+$("aiModal").onclick = e => {
+  if (e.target === $("aiModal")) $("aiModal").classList.remove("open");
+};
+$("saveModalBtn").onclick = () => {
+  questionMode = $("aiModeSelect").value;
+  proxyUrl = $("proxyUrlInput").value.trim() || DEFAULT_PROXY_URL;
+  geminiApiKey = $("apiKeyInput").value.trim();
+  localStorage.setItem(STORAGE_KEY_MODE, questionMode);
+  localStorage.setItem(STORAGE_KEY_PROXY, proxyUrl);
+  localStorage.setItem(STORAGE_KEY_API, geminiApiKey);
+  $("aiModal").classList.remove("open");
+  startNewRound();
+};
+
+setupDropdowns();
+startNewRound();
+</script>
+
+<!-- Teacher AI Settings Modal -->
+<div class="modal-backdrop" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+  <div class="modal-card">
+    <h2 id="aiModalTitle">🤖 Dynamic Question Settings</h2>
+    <p id="aiModalDesc">Turn on live AI questions using a free Google AI Studio key, or use built-in Smart Dynamic &amp; Offline modes.</p>
+    <div class="field">
+      <label id="aiModeLabel" for="aiModeSelect">QUESTION SOURCE MODE</label>
+      <select id="aiModeSelect">
+        <option value="hybrid">Auto: Live Gemini AI + Smart Offline Fallback</option>
+        <option value="dynamic">Offline Smart Dynamic (Infinite Maths/Logic + Bank)</option>
+        <option value="offline">100% Offline Fixed Bank (450 Questions)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label id="proxyUrlLabel" for="proxyUrlInput">PUBLIC SERVER PROXY URL (SAFE FOR SHARING)</label>
+      <input type="text" id="proxyUrlInput" placeholder="/.netlify/functions/generate-quiz" autocomplete="off">
+      <small id="proxyUrlHint">Keeps your API key hidden on the server so you can safely share this link.</small>
+    </div>
+    <div class="field">
+      <label id="apiKeyLabel" for="apiKeyInput">OR PERSONAL GEMINI API KEY (OPTIONAL)</label>
+      <input type="password" id="apiKeyInput" placeholder="Paste AIza... key here" autocomplete="off">
+      <small id="apiKeyHint">Only needed if running locally without a server proxy.</small>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="closeModalBtn">Close</button>
+      <button type="button" class="btn-primary" id="saveModalBtn">Save &amp; Generate ✨</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
