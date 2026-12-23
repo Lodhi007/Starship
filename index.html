@@ -1453,24 +1453,12 @@ const seed = Math.random().toString(36).slice(2, 8);
   ];
   const randomAngle = angles[Math.floor(Math.random() * angles.length)];
 
-  const prompt = `You are a joyful primary school teacher in an Indian village government school.
-Request ID: ${seed} | Theme focus: ${randomAngle}
-
-Generate exactly 10 BRAND-NEW, unique, age-appropriate multiple-choice quiz questions for Class ${classLevel} students on the subject "${missionEn}".
-
-Rules for freshness & variety:
-- Avoid cliché, textbook-first, or overused starter questions. Vary the subtopics and phrasing across all 10 questions.
-- Mix question styles: direct facts, tiny story-based scenarios, "what would you do?", odd-one-out, and fill-in-the-blank.
-- Use simple, relatable Indian and rural-friendly examples.
-- Match the exact cognitive level of Class ${classLevel}.
-- Spread the correct answer index ("ans": 0, 1, or 2) evenly across 0, 1, and 2 (do NOT make 0 always correct).
-
-Language & format rules:
-- Every question MUST have both English ("en") and natural, child-friendly Hindi ("hi") versions.
-- Each version MUST have 3 short, plausible answer options.
-- "ans" is the 0-based index (0, 1, or 2) of the correct option.
-- Return ONLY a valid JSON array of 10 objects with this exact structure (no markdown, no extra text):
-[{"en":["Question in English",["Option A","Option B","Option C"]],"hi":["हिंदी में प्रश्न",["विकल्प क","विकल्प ख","विकल्प ग"]],"ans":0}]`;'''
+    const prompt = `You are a joyful primary school teacher in an Indian village school.
+Generate exactly 10 unique, age-appropriate multiple-choice quiz questions for Class ${classLevel} students on the subject "${missionEn}".
+Use simple, relatable Indian and rural-friendly examples.
+Every question MUST have both English ("en") and natural, child-friendly Hindi ("hi") versions, each with 3 short answer options, and "ans" as the 0-based index (0, 1, or 2) of the correct option.
+Return ONLY a valid JSON array of 10 objects with this exact structure:
+[{"en":["Question in English",["Option A","Option B","Option C"]],"hi":["हिंदी में प्रश्न",["विकल्प क","विकल्प ख","विकल्प ग"]],"ans":0}]`;
   
   const modelsToTry = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
   let lastError = null;
