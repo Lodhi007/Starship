@@ -1,8 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7469972044601956"
-     crossorigin="anonymous"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chhotu's Star Trip</title>
@@ -1049,7 +1047,7 @@ const questionBank = {
       { en: ["Complete the pattern: 1, 4, 9, 16, __", ["20", "25", "30"]], hi: ["पैटर्न पूरा करें: 1, 4, 9, 16, __", ["20", "25", "30"]], ans: 1 },
       { en: ["What can you catch, but never throw?", ["A ball", "A cold", "A stick"]], hi: ["आप किसे पकड़ सकते हैं, पर फेंक नहीं सकते?", ["गेंद", "सर्दी-जुकाम", "छड़ी"]], ans: 1 },
       { en: ["Aarav is taller than Kabir. Kabir is taller than Dev. Who is shortest?", ["Aarav", "Kabir", "Dev"]], hi: ["आरव कबीर से लंबा है। कबीर देव से लंबा है। सबसे छोटा कौन है?", ["आरव", "कबीर", "देव"]], ans: 2 },
-      { en: ["How many months have only 28 days?", ["1", "6", "All 12"]], hi: ["कितने महीनों में केवल 28 दिन होते हैं?", ["1", "6", "सभी 12 महीनों में"]], ans: 1 },
+      { en: ["How many months have 28 days?", ["1", "6", "All 12"]], hi: ["कितने महीनों में 28 दिन होते हैं?", ["1", "6", "सभी 12 महीनों में"]], ans: 2 },
       { en: ["What word becomes shorter when you add two letters to it?", ["Short", "Long", "Tall"]], hi: ["किस शब्द में दो अक्षर जोड़ने पर वह 'छोटा' (Short) बन जाता है?", ["Short", "Long", "Tall"]], ans: 0 },
       { en: ["Find the missing number: 2, 6, 12, 20, __", ["28", "30", "32"]], hi: ["लुप्त संख्या बताएं: 2, 6, 12, 20, __", ["28", "30", "32"]], ans: 1 }
     ],
@@ -1271,7 +1269,29 @@ const tr = key => uiText[lang][key];
 const STORAGE_KEY_API = "chhotu_gemini_api_key";
 const STORAGE_KEY_MODE = "chhotu_question_mode";
 const STORAGE_KEY_PROXY = "chhotu_proxy_url";
+const STORAGE_KEY_RECENT = "chhotu_recent_questions";
 const DEFAULT_PROXY_URL = "/.netlify/functions/generate-quiz";
+
+function getRecentQuestions() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY_RECENT) || "[]");
+    return Array.isArray(raw) ? raw.slice(-20) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function recordRecentQuestions(questionsList) {
+  try {
+    const existing = getRecentQuestions();
+    const incoming = questionsList.map(q => q.en && q.en[0]).filter(Boolean);
+    const merged = [...existing, ...incoming];
+    const unique = [...new Set(merged)].slice(-20);
+    localStorage.setItem(STORAGE_KEY_RECENT, JSON.stringify(unique));
+  } catch (e) {
+    // ignore storage errors
+  }
+}
 
 let questionMode = localStorage.getItem(STORAGE_KEY_MODE) || "hybrid";
 let geminiApiKey = localStorage.getItem(STORAGE_KEY_API) || "";
@@ -1428,7 +1448,8 @@ async function fetchProxyQuestions(missionId, classLevel) {
     body: JSON.stringify({
       classLevel: classLevel,
       missionId: missionId,
-      subject: missionEn
+      subject: missionEn,
+      excludeQuestions: getRecentQuestions()
     })
   });
   clearTimeout(timeoutId);
@@ -1439,27 +1460,100 @@ async function fetchProxyQuestions(missionId, classLevel) {
   return normalized;
 }
 
-// Fetch 10 fresh bilingual questions from Google Gemini API
+// Fetch 10 fresh bilingual questions from Google Gemini API (direct personal key mode)
 async function fetchGeminiQuestions(missionId, classLevel) {
   const missionEn = uiText.en.missions[missionId];
-const seed = Math.random().toString(36).slice(2, 8);
+  const subtopicsBySubject = {
+    "Maths": [
+      "counting & number sense", "addition & subtraction stories", "shapes & patterns",
+      "time, calendar & clocks", "money & simple shopping", "measurement (length/weight/volume)",
+      "multiplication & division", "fractions & halves/quarters", "data & simple charts"
+    ],
+    "English": [
+      "everyday vocabulary", "opposites & synonyms", "singular & plural",
+      "action words (verbs)", "describing words (adjectives)", "prepositions (in/on/under)",
+      "pronouns & simple grammar", "rhyming & spelling", "short reading comprehension"
+    ],
+    "Hindi": [
+      "विलोम शब्द", "पर्यायवाची शब्द", "वचन और लिंग", "मात्राएँ और शुद्ध वर्तनी",
+      "संज्ञा और सर्वनाम", "विशेषण और क्रिया", "मुहावरे और कहावतें", "वाक्यांश के लिए एक शब्द"
+    ],
+    "Science & EVS": [
+      "plants, trees & crops", "animals, birds & habitats", "human body & senses",
+      "food, nutrition & cooking", "water, air & weather", "sun, moon, stars & space",
+      "houses, clothes & materials", "cleanliness & environment", "simple machines & forces"
+    ],
+    "India & GK": [
+      "national symbols & flag", "states, capitals & geography", "rivers & mountains",
+      "festivals & culture", "freedom fighters & leaders", "ISRO & Indian scientists",
+      "monuments & heritage", "sports & famous Indians"
+    ],
+    "Computer": [
+      "hardware & input/output parts", "keyboard keys & shortcuts", "mouse & screen basics",
+      "MS Paint, Word & PowerPoint", "internet & safe browsing", "passwords & digital safety",
+      "memory, files & folders", "how computers help in daily life"
+    ],
+    "Brain Teasers": [
+      "number series & missing numbers", "odd one out", "direction & position puzzles",
+      "age & family riddles", "clock & calendar tricks", "everyday logic riddles",
+      "analogies (A is to B as C is to ?)", "word & letter patterns"
+    ],
+    "Good Habits": [
+      "personal hygiene", "road & traffic safety", "saving water & electricity",
+      "kindness, sharing & teamwork", "classroom & library manners", "healthy eating & sleep",
+      "waste sorting & cleanliness", "digital manners & honesty"
+    ],
+    "AI & Smart Tech": [
+      "smart vs normal machines", "voice assistants in Hindi", "how AI learns from examples/data",
+      "image & face recognition", "how farmers use mobile AI apps", "writing clear prompts",
+      "checking AI answers with textbooks", "online privacy & safety rules"
+    ]
+  };
+
+  const seed = Math.random().toString(36).slice(2, 8);
+  const pool = subtopicsBySubject[missionEn] || ["general fundamentals", "real-life examples", "puzzles & reasoning"];
+  const shuffledPool = [...pool].sort(() => Math.random() - 0.5);
+  const chosenSubtopics = shuffledPool.slice(0, 2).join(" AND ");
   const angles = [
     "daily village life & farming",
-    "school & playground moments",
-    "markets, shops & money",
-    "nature, weather & animals",
-    "festivals, family & stories",
-    "simple puzzles & real-world situations"
+    "school, classroom & playground moments",
+    "local market, shopkeeper & money",
+    "nature, seasons, monsoon & animals",
+    "festivals, family & kitchen moments",
+    "travel, bus/train & road safety"
   ];
   const randomAngle = angles[Math.floor(Math.random() * angles.length)];
 
-    const prompt = `You are a joyful primary school teacher in an Indian village school.
-Generate exactly 10 unique, age-appropriate multiple-choice quiz questions for Class ${classLevel} students on the subject "${missionEn}".
-Use simple, relatable Indian and rural-friendly examples.
-Every question MUST have both English ("en") and natural, child-friendly Hindi ("hi") versions, each with 3 short answer options, and "ans" as the 0-based index (0, 1, or 2) of the correct option.
-Return ONLY a valid JSON array of 10 objects with this exact structure:
+  const recentList = getRecentQuestions();
+  const excludeBlock = recentList.length
+    ? `\nDO NOT repeat, reword, or closely mimic any of these recently asked questions:\n- ${recentList.join("\n- ")}\n`
+    : "";
+
+  const prompt = `You are a creative, joyful primary school teacher in an Indian village government school.
+Request ID: ${seed}
+Focus subtopics for this round: ${chosenSubtopics}
+Story/example setting: ${randomAngle}
+
+Generate exactly 10 BRAND-NEW, unique, age-appropriate multiple-choice quiz questions for Class ${classLevel} students on the subject "${missionEn}".
+
+Strict freshness & quality rules:
+1. Build at least 6 of the 10 questions around the focus subtopics (${chosenSubtopics}) using the "${randomAngle}" setting.
+2. Mix formats: do not write 10 identical definitions. Include:
+   - 3 short story/scenario questions ("Riya went to...", "If a farmer has...")
+   - 3 direct concept or fill-in-the-blank questions
+   - 2 odd-one-out or "which is true/best?" questions
+   - 2 slightly clever thinking questions suited for Class ${classLevel}
+3. Avoid overused starter clichés (e.g., for GK avoid repeating capital/national bird every time; for Maths avoid 2+2 or 3+2; for Computer avoid "mouse is an animal" every time).
+4. Make distractors (wrong options) realistic and kid-friendly—not obviously silly.
+5. Balance the correct answer index ("ans": 0, 1, or 2) across all 10 questions (roughly 3–4 each).
+6. Match Class ${classLevel} difficulty accurately—simple Hindi/English for Classes 1–2, deeper reasoning for Classes 4–5.
+${excludeBlock}
+Output format (strict):
+- Every question MUST have both English ("en") and natural, child-friendly Hindi ("hi") versions.
+- Each version MUST have exactly 3 short answer options.
+- Return ONLY a valid JSON array of 10 objects (no markdown fences, no commentary):
 [{"en":["Question in English",["Option A","Option B","Option C"]],"hi":["हिंदी में प्रश्न",["विकल्प क","विकल्प ख","विकल्प ग"]],"ans":0}]`;
-  
+
   const modelsToTry = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
   let lastError = null;
 
@@ -1476,7 +1570,7 @@ Return ONLY a valid JSON array of 10 objects with this exact structure:
           body: JSON.stringify({
             contents: [{ role: "user", parts: [{ text: prompt }] }],
             generationConfig: {
-              temperature: 0.9,
+              temperature: 1.0,
               responseMimeType: "application/json"
             }
           })
@@ -1489,28 +1583,15 @@ Return ONLY a valid JSON array of 10 objects with this exact structure:
       }
       const data = await res.json();
       const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-      const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
-      const parsed = JSON.parse(cleaned);
-      if (
-        Array.isArray(parsed) &&
-        parsed.length >= 10 &&
-        parsed.slice(0, 10).every(
-          q =>
-            Array.isArray(q.en) &&
-            q.en.length === 2 &&
-            Array.isArray(q.en[1]) &&
-            q.en[1].length === 3 &&
-            Array.isArray(q.hi) &&
-            q.hi.length === 2 &&
-            Array.isArray(q.hi[1]) &&
-            q.hi[1].length === 3 &&
-            [0, 1, 2].includes(Number(q.ans))
-        )
-      ) {
-        return parsed.slice(0, 10).map(q =>
-          shuffleChoices(String(q.en[0]), q.en[1].map(String), String(q.hi[0]), q.hi[1].map(String), Number(q.ans))
-        );
+      const startIdx = rawText.indexOf("[");
+      const endIdx = rawText.lastIndexOf("]");
+      if (startIdx === -1 || endIdx === -1) {
+        lastError = new Error(`No JSON array returned by ${modelName}`);
+        continue;
       }
+      const parsed = JSON.parse(rawText.slice(startIdx, endIdx + 1));
+      const normalized = validateAndNormalizeQuestions(parsed);
+      if (normalized) return normalized;
     } catch (err) {
       lastError = err;
     }
@@ -1580,6 +1661,7 @@ async function startNewRound() {
       } else {
         round = await fetchProxyQuestions(mission, grade);
       }
+      recordRecentQuestions(round);
       currentSourceType = "live";
     } catch (e) {
       round = buildFallbackRound(mission, grade, true);
