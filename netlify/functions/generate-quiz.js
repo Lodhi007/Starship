@@ -31,23 +31,13 @@ exports.handler = async function (event) {
     const classLevel = Math.min(5, Math.max(1, Number(body.classLevel) || 3));
     const subject = String(body.subject || "General Knowledge").slice(0, 60);
 
-    const seed = Math.random().toString(36).slice(2, 8);
-    const angles = [
-      "daily village life & farming",
-      "school & playground moments",
-      "markets, shops & money",
-      "nature, weather & animals",
-      "festivals, family & stories",
-      "simple puzzles & real-world situations"
-    ];
-    const randomAngle = angles[Math.floor(Math.random() * angles.length)];
-
-      const prompt = `You are a joyful primary school teacher in an Indian village school.
-Generate exactly 10 unique, age-appropriate multiple-choice quiz questions for Class ${classLevel} students on the subject "${missionEn}".
+    const prompt = `You are a joyful primary school teacher in an Indian village government school.
+Generate exactly 10 unique, age-appropriate multiple-choice quiz questions for Class ${classLevel} students on the subject "${subject}".
 Use simple, relatable Indian and rural-friendly examples.
 Every question MUST have both English ("en") and natural, child-friendly Hindi ("hi") versions, each with 3 short answer options, and "ans" as the 0-based index (0, 1, or 2) of the correct option.
 Return ONLY a valid JSON array of 10 objects with this exact structure:
 [{"en":["Question in English",["Option A","Option B","Option C"]],"hi":["हिंदी में प्रश्न",["विकल्प क","विकल्प ख","विकल्प ग"]],"ans":0}]`;
+
     // Valid, active Gemini API model IDs on Google AI Studio Free Tier
     const modelsToTry = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
     let lastStatus = 502;
