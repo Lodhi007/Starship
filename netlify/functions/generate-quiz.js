@@ -127,7 +127,7 @@ Output format (strict):
 [{"en":["Question in English",["Option A","Option B","Option C"]],"hi":["हिंदी में प्रश्न",["विकल्प क","विकल्प ख","विकल्प ग"]],"ans":0}]`;
 
     // Valid, active Gemini API model IDs on Google AI Studio Free Tier
-    const modelsToTry = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"];
+    const modelsToTry = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"];
     let lastStatus = 502;
     let lastDetail = "Upstream AI model unavailable";
 
